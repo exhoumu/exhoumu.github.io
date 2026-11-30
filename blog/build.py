@@ -6,7 +6,7 @@ blog/src/*.md（先頭にメタ情報）から blog/*.html と blog/index.html �
   date: 2026-11-26
   slug: 英数字とハイフン（ファイル名になる）
   description: 検索結果に出る説明（120字以内）
-  cta: check / contact / shiryo のどれか（記事の最後の案内）
+  cta: check / contact / shiryo / none のどれか（記事の最後の案内。none は案内なし）
   status: publish または draft（draftは出力しない）
 本文：段落は空行で区切る。「## 」で見出し、「- 」で箇条書き、**太字**、[文字](URL)。
 使い方: python3 blog/build.py （リポジトリのルートで実行）
@@ -149,6 +149,8 @@ FOOT = '''    </div>
 '''
 
 def cta(kind, d):
+    if kind == 'none':
+        return ''
     pre = '<small>※ ご相談の受付は、2026年12月1日の開業日から始めます。</small>' if d < OPEN else ''
     if kind == 'check':
         return f'<div class="cta"><p>会社の労務管理の状況と、使えるかもしれない助成金の目安が、30秒で分かります。会社名や連絡先の入力はいりません。</p><a class="b" href="../check.html">30秒チェックを始める</a>{pre}</div>'
