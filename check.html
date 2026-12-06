@@ -97,12 +97,11 @@
     <div class="chk-wrap">
       <p class="eyebrow">30 SECONDS CHECK</p>
       <h1>うちの会社、<br>助成金の対象になる？</h1>
-      <p>会社にあてはまることと、今の会社の状況を選ぶだけで、使えるかもしれない助成金と金額の目安、労務管理の状況が分かります。</p>
+      <p>会社にあてはまることを選ぶだけで、使えるかもしれない助成金と金額の目安が分かります。おまけに、簡単な労務管理チェック（任意）もあります。</p>
       <div class="chk-tags"><span class="free">無料</span><span>30秒</span><span>会社名・連絡先の入力なし</span><span>結果をもとにした初回相談も無料</span></div>
     </div>
   </section>
 
-  <div class="prog"><div class="chk-wrap">回答 <b id="cnt">0</b> / 6　<span style="margin-left:8px">（1はいくつ選んでもOK）</span></div></div>
 
   <section style="padding: 4px 0 80px">
     <div class="chk-wrap">
@@ -110,12 +109,17 @@
       <p class="step-sub">当てはまるものを、いくつでも押してください（なければ飛ばしてOK）。</p>
       <div class="plans" id="plans"></div>
 
-      <p class="step">2．今の会社の状況は？</p>
-      <p class="step-sub">迷ったら「わからない」で大丈夫です。</p>
-      <div id="qs"></div>
-      <button type="button" class="btn go" id="go" disabled>結果を見る</button>
+      <button type="button" class="btn go" id="go">結果を見る</button>
 
       <div id="result" aria-live="polite"></div>
+      <div id="labor" class="base" style="display:none">
+        <h3>簡単な労務管理チェック（6問）</h3>
+        <p class="step-sub" style="margin:0 0 10px"><b style="color:#0D1B42">任意です。</b>答えなくても、上の結果はそのままご覧いただけます。迷ったら「わからない」で大丈夫です。</p>
+        <div id="qs"></div>
+        <button type="button" class="btn go" id="lgo" disabled>チェック結果を見る</button>
+        <div id="laborResult" aria-live="polite"></div>
+      </div>
+      <div id="cta"></div>
       <p class="chk-note">※ 回答は、相談や資料請求のボタンを押したときに、その申し込みの内容として送られます。それ以外は、どこにも送信・保存しません。</p>
     </div>
   </section>
@@ -182,20 +186,21 @@ plans.addEventListener('click', e=>{const b=e.target.closest('button'); if(!b) r
 const qs = document.getElementById('qs');
 qs.innerHTML = BASE.map((x,i)=>`<div class="q" data-i="${x.id}"><p><span class="no-num">${i+1}</span>${x.q}</p><small>${x.h}</small><div class="ans"><button type="button" data-v="y" aria-pressed="false">はい</button><button type="button" data-v="n" aria-pressed="false">いいえ</button><button type="button" data-v="u" aria-pressed="false">わからない</button></div></div>`).join('');
 const go = document.getElementById('go');
+const lgo = document.getElementById('lgo');
+let lastPicked = [];
 qs.addEventListener('click', e=>{
   const b=e.target.closest('button'); if(!b) return;
   const box=b.closest('.q'), id=box.dataset.i;
   A[id]=b.dataset.v;
   box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
-  const n=Object.keys(A).length; document.getElementById('cnt').textContent=n;
-  go.disabled = n<BASE.length;
-  if(n===BASE.length) go.scrollIntoView({behavior:'smooth', block:'center'});
+  lgo.disabled = Object.keys(A).length<BASE.length;
 });
 go.addEventListener('click', show);
+lgo.addEventListener('click', showLabor);
 const nameOf = id => BASE.find(x=>x.id===id).ng;
 function show(){
-  const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
   const picked = SUBS.filter(x=>x.ps.some(p=>P.has(p)));
+  lastPicked = picked;
   const list = picked.length ? picked : SUBS.filter(x=>['seishain','muki','chinage','jikan'].includes(x.id));
   let h = '<div class="rhead">';
   if(picked.length){ h += `<h2>使えるかもしれない<br>助成金が <b>${picked.length}つ</b> あります</h2><p>あてはまることに合わせて、代表的な助成金と金額の目安をまとめました。どれも、会社の環境が良くなる取り組みにお金が出る制度です。<br>実際に使えるかどうかは、ご相談のときに確認します。</p>`; }
@@ -203,26 +208,32 @@ function show(){
   h += '</div>';
   h += '<p class="chk-note" style="margin:10px 0 16px">※ 金額は、2026年度の制度にもとづく中小企業の目安です。実際の金額は要件や人数などで変わり、支給を約束するものではありません。国の予算やタイミングにより、受付が終わっている場合もあります。</p>';
   list.forEach(x=>{
-    const miss = x.need.filter(id=>A[id]!=='y');
-    const missNg = miss.filter(id=>A[id]==='n'), missUn = miss.filter(id=>A[id]==='u');
-    let ready;
-    ready = '';
-    h += `<div class="sub-card"><h3>${x.name}</h3><p class="for">${x.course}</p><div class="amt"><b>${x.amt}</b><span>${x.amtNote}</span></div><ul class="merit">${x.merits.map(m=>`<li>${m}</li>`).join('')}</ul>${ready}<p class="cond-note">${x.cond}　<a href="${x.link}" target="_blank" rel="noopener">厚生労働省の案内</a></p></div>`;
+    h += `<div class="sub-card"><h3>${x.name}</h3><p class="for">${x.course}</p><div class="amt"><b>${x.amt}</b><span>${x.amtNote}</span></div><ul class="merit">${x.merits.map(m=>`<li>${m}</li>`).join('')}</ul><p class="cond-note">${x.cond}　<a href="${x.link}" target="_blank" rel="noopener">厚生労働省の案内</a></p></div>`;
   });
-  h += '<div class="base"><h3>労務管理の状況のチェック結果</h3>';
+  const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
+  document.getElementById('labor').style.display='block';
+  document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、札幌市厚別区の社会保険労務士が具体的にご案内します。助成金の申請は着手金なし・成功報酬です。</p><div class="row"><a class="btn" id="formGo" href="#" target="_blank" rel="noopener">この結果で相談する（フォーム）</a><a class="btn sub" id="mailGo" href="#">メールで相談する</a></div><small>どちらも、この結果が入力された状態で開きます。お名前とご連絡先だけ入れて送ってください。</small><p style="margin:18px 0 0;font-size:15px;line-height:1.8">まずは資料を見てみたい方は　<a id="docGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A;font-weight:600">資料請求（PDF）→</a><br><span style="font-size:13px;color:#B8C2D6">事務所案内と「顧問契約で変わること」を、この結果と一緒にメールでお送りします。</span></p></div>`;
+  updateLinks();
+  r.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function showLabor(){
+  const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
+  let h = '<p style="margin:18px 0 6px;font-weight:500;font-size:16px">チェック結果</p>';
   h += `<p style="margin:0 0 6px;font-size:15px;line-height:1.85">そろっている項目：${ok.length} / ${BASE.length}</p>`;
   if(ng.length) h += `<p style="margin:12px 0 0;font-weight:500">整えたい項目</p><ul>${ng.map(x=>`<li><b>${x.ng}</b><span>${x.why}</span></li>`).join('')}</ul>`;
   if(un.length) h += `<p style="margin:12px 0 0;font-weight:500">確認が必要な項目</p><p style="margin:2px 0 0;font-size:14px;color:#355269;line-height:1.8">書類を見ればすぐに分かることが多い項目です。社労士が一緒に確認します。</p><ul>${un.map(x=>`<li><b>${x.ng}</b><span>${x.why}</span></li>`).join('')}</ul>`;
-  if(!ng.length && !un.length) h += '<p style="margin:8px 0 0;font-size:15px;line-height:1.85">多くの助成金の前提となる労務管理は、整っている可能性が高いです。労働基準監督署の調査やトラブルにも強い状態です。</p>';
+  if(!ng.length && !un.length) h += '<p style="margin:8px 0 0;font-size:15px;line-height:1.85">多くの助成金の前提となる労務管理は、整っている可能性が高いです。</p>';
   else h += '<p style="margin:0;font-size:15px;line-height:1.85">労務管理を整えると、助成金を受けられる可能性が広がるだけでなく、労働基準監督署の調査や従業員とのトラブルにも強くなります。</p>';
-  h += '</div>';
-  h += `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、札幌市厚別区の社会保険労務士が具体的にご案内します。助成金の申請は着手金なし・成功報酬です。</p><div class="row"><a class="btn" id="formGo" href="#" target="_blank" rel="noopener">この結果で相談する（フォーム）</a><a class="btn sub" id="mailGo" href="#">メールで相談する</a></div><small>どちらも、この結果が入力された状態で開きます。お名前とご連絡先だけ入れて送ってください。</small><p style="margin:18px 0 0;font-size:15px;line-height:1.8">まずは資料を見てみたい方は　<a id="docGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A;font-weight:600">資料請求（PDF）→</a><br><span style="font-size:13px;color:#B8C2D6">事務所案内と「顧問契約で変わること」を、この結果と一緒にメールでお送りします。</span></p></div>`;
-  const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
+  document.getElementById('laborResult').innerHTML = h;
+  updateLinks();
+}
+function updateLinks(){
+  const picked = lastPicked;
+  const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
   const txt = summary(picked, ok, ng, un);
   document.getElementById('mailGo').href = 'mailto:ex.houmu@gmail.com?subject=' + encodeURIComponent('【30秒チェック】結果をもとに相談したい') + '&body=' + encodeURIComponent(txt);
   document.getElementById('formGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLScL5SvfhChUnfJKygrNnXuP_KBU9Hcldvt1UHSblvse-y-Cog/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.578792485=' + encodeURIComponent(summary(picked, ok, ng, un, true));
   document.getElementById('docGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLSfvN-a86iv_raDTc4XyR5IH_K8_LavKqXG-lcxIQ2-PPBE6tA/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.2145931262=' + encodeURIComponent(summary(picked, ok, ng, un, 'doc'));
-  r.scrollIntoView({behavior:'smooth', block:'start'});
 }
 function summary(picked, ok, ng, un, form){
   if(form==='doc') return docSummary();
@@ -232,9 +243,8 @@ function summary(picked, ok, ng, un, form){
   if(form!=='doc') L.push('30秒チェックの結果をもとに、初回相談（無料）を希望します。','');
   L.push('■ あてはまること');
   const pp = PLANS.filter(x=>P.has(x.id));
-  if(pp.length) pp.forEach(x=>L.push('・'+x.label.replace(/<br>/g,'')+'（'+SUBS.filter(y=>y.ps.includes(x.id)).map(y=>y.name).join('・')+'）')); else L.push('・特になし／未定');
-  L.push('','■ 会社の状況');
-  BASE.forEach(x=>L.push('・'+x.ng+'：'+({y:'はい',n:'いいえ',u:'わからない'})[A[x.id]]));
+  if(pp.length) pp.forEach(x=>L.push('・'+x.label.replace(/<br>/g,'')+'（'+SUBS.filter(y=>y.ps.includes(x.id)).map(y=>y.name+(y.course?'（'+y.course+'）':'')).join('・')+'）')); else L.push('・特になし／未定');
+  if(Object.keys(A).length){ L.push('','■ 簡単な労務管理チェック'); BASE.forEach(x=>L.push('・'+x.ng+'：'+(({y:'はい',n:'いいえ',u:'わからない'})[A[x.id]]||'未回答'))); }
   if(!form) L.push('','■ 会社名・お名前・ご連絡先（ご記入ください）','会社名：','お名前：','メールアドレス：');
   else if(form!=='doc') L.push('','（ご相談したいことがあれば、この下にご自由にお書きください）');
   return L.join('\n');
