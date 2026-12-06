@@ -102,7 +102,6 @@ def head(title, desc, url, depth='../'):
       <a class="logo" href="{depth}index.html"><small>社会保険労務士事務所</small><span>育守法務事務所</span></a>
       <nav class="nav" aria-label="メインメニュー">
         <a href="{depth}index.html#strength">強み</a>
-        <a href="{depth}index.html#service">支援内容</a>
         <a href="{depth}price.html">料金</a>
         <a href="{depth}blog/">ブログ</a>
         <a href="{depth}index.html#profile">代表紹介</a>
