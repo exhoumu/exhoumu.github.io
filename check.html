@@ -97,16 +97,16 @@
     <div class="chk-wrap">
       <p class="eyebrow">30 SECONDS CHECK</p>
       <h1>うちの会社、<br>助成金の対象になる？</h1>
-      <p>これからの予定と、今の会社の状況を選ぶだけで、使えるかもしれない助成金と金額の目安、労務管理の状況が分かります。</p>
+      <p>会社にあてはまることと、今の会社の状況を選ぶだけで、使えるかもしれない助成金と金額の目安、労務管理の状況が分かります。</p>
       <div class="chk-tags"><span class="free">無料</span><span>30秒</span><span>会社名・連絡先の入力なし</span><span>結果をもとにした初回相談も無料</span></div>
     </div>
   </section>
 
-  <div class="prog"><div class="chk-wrap">回答 <b id="cnt">0</b> / 6　<span style="margin-left:8px">（予定はいくつ選んでもOK）</span></div></div>
+  <div class="prog"><div class="chk-wrap">回答 <b id="cnt">0</b> / 6　<span style="margin-left:8px">（1はいくつ選んでもOK）</span></div></div>
 
   <section style="padding: 4px 0 80px">
     <div class="chk-wrap">
-      <p class="step">1．いま気になっていること、これから考えていることは？</p>
+      <p class="step">1．いまの会社に、あてはまるものは？</p>
       <p class="step-sub">当てはまるものを、いくつでも押してください（なければ飛ばしてOK）。</p>
       <div class="plans" id="plans"></div>
 
@@ -154,25 +154,25 @@ const BASE = [
   {id:'zangyo', q:'残業代を法律どおりに支払い、残業がある場合は36協定を届け出ていますか？', h:'36協定は、残業をさせるために労働基準監督署へ出す届出です。残業がない場合は「はい」を選んでください。', ng:'残業代と36協定', why:'残業代の未払いや36協定のない残業は法令違反になり、助成金を受けられない原因になります。'}
 ];
 const PLANS = [
-  {id:'seishain', label:'パート・契約社員を<br>正社員にする予定がある'},
-  {id:'muki', label:'50歳以上のパートで<br>定年まで働いて欲しい人がいる'},
-  {id:'ikukyu', label:'産休・育休を<br>取りそうな従業員がいる'},
-  {id:'kaigo', label:'親などの介護で<br>悩んでいる従業員がいる'},
-  {id:'setsubi', label:'設備やソフトを入れて、<br>効率を上げたい'},
-  {id:'age', label:'60歳以上の従業員の、<br>労災が心配'},
-  {id:'shoyo', label:'パートや契約社員にも<br>ボーナスを出したい'},
-  {id:'tsunen', label:'冬のあいだも従業員を<br>雇い続けたい（建設業など）'}
+  {id:'koyou', label:'これから人を<br>雇う予定がある'},
+  {id:'part', label:'パートや契約社員の<br>方がいる'},
+  {id:'over50', label:'50歳以上の方が<br>働いている'},
+  {id:'over60', label:'60歳以上の方が<br>働いている'},
+  {id:'ikukyu', label:'出産を控えている従業員、<br>または妻が妊娠中の従業員がいる'},
+  {id:'kaigo', label:'親の介護が気になる年代<br>（40代以上）の方がいる'},
+  {id:'setsubi', label:'仕事の手間を減らしたい、<br>機械やソフトを買うための補助を受けたい'}
 ];
 const SUBS = [
-  {id:'seishain', p:'seishain', name:'キャリアアップ助成金', course:'正社員化コース', amt:'1人あたり 40万〜80万円', amtNote:'契約期間のあるパート・契約社員を正社員にした場合。雇ってからの期間などで金額が変わります', merits:['人が定着しやすくなる','求人に「正社員登用あり」と書けて、採用に強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'正社員にする前に、「正社員になれる制度」を就業規則に書き、計画を労働局に出しておく必要があります。正社員にしたあとの給与を、前より3%以上上げることも条件です。', link:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/package_00007.html'},
-  {id:'ikukyu', p:'ikukyu', name:'両立支援等助成金', course:'育児休業等支援コース など', amt:'1人につき 60万円', amtNote:'育休を取ったときに30万円、育休から職場に戻ったときに30万円。1つの会社で2人まで。ほかに、男性が育休を取ったとき（1人目20万円〜）や、休んでいる人の仕事を代わりに担う人に手当を出したときなどにも出ます', merits:['「産休・育休が取れる会社」として、採用で選ばれやすくなる','休む人がいても回る職場の仕組みができ、復帰後も辞めにくくなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'育休を取る前に、本人と面談して復帰までの計画をつくり、仕事の引継ぎをするなど、決められた手順が必要です。育休の制度を就業規則に書いておくことも条件です。産休から続けて育休を取る場合も対象です。', link:'https://www.mhlw.go.jp/content/001716053.pdf'},
-  {id:'muki', p:'muki', name:'65歳超雇用推進助成金', course:'高年齢者無期雇用転換コース', amt:'1人あたり 40万円', amtNote:'1年に10人まで。対象は、50歳以上で定年より前のパート・契約社員です', merits:['ベテランが安心して長く働けて、技術や経験が社内に残る','人手が足りない中でも、経験のある人を手放さずに済む'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'契約を変える前に、「定年まで働ける契約に変える制度」を就業規則に書き、変える日の3か月前までに計画を出しておく必要があります。契約期間のある働き方を、通算1年以上5年以内続けている人が対象です。', link:'https://www.mhlw.go.jp/stf/newpage_55142.html'},
-  {id:'shoyo', p:'shoyo', name:'キャリアアップ助成金', course:'賞与・退職金制度導入コース', amt:'1つの事業所につき 40万円', amtNote:'パート・契約社員に賞与（ボーナス）を出す制度を、新しくつくった場合', merits:['パートや契約社員のやる気が上がり、辞めにくくなる','「パートにもボーナスあり」と求人に書けて、採用に強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'パート・契約社員の全員に賞与を出す制度を就業規則に書き、計画を先に出しておく必要があります。賞与は1人5万円以上（6か月分として）などの決まりがあり、そのために基本給や手当を下げることはできません。', link:'https://www.mhlw.go.jp/content/001508011.pdf'},
-  {id:'kaigo', p:'kaigo', name:'両立支援等助成金', course:'介護離職防止支援コース', amt:'1人につき 40万円', amtNote:'介護休業を5日以上続けて取り、職場に戻った場合。1つの会社で5人まで。休業を取らなくても、時差出勤・短時間勤務・在宅勤務などの制度を使ってもらった場合に20万〜25万円。パート・契約社員の場合は10万円の上乗せがあります', merits:['介護を理由に、経験のある人が辞めずに済む','「介護と両立できる会社」として、40代・50代の採用にも強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'休業や制度を使う前に、本人と面談して「仕事と介護を両立する計画」をつくる必要があります。介護休業などの制度を就業規則に書いておくことも条件です。', link:'https://www.mhlw.go.jp/content/001716053.pdf'},
-  {id:'tsunen', p:'tsunen', name:'通年雇用助成金', course:'事業所内就業', amt:'1人につき 冬の賃金の2/3（上限71万円）', amtNote:'12月16日〜翌年3月15日に支払った賃金が対象です。2回目・3回目は1/2（上限54万円）。北海道は全域が対象地域です', merits:['冬に辞めていた経験のある人が残り、春からの立ち上がりが早くなる','「冬も雇用が続く会社」として、人が集まりやすくなる'], need:['koyo','nofu','keiyaku','chobo'], cond:'対象は、例年冬に離職している季節労働者を、冬も同じ事業所で働かせた場合です。業種に指定があります（建設業、林業、水産食料品製造業など）。12月16日〜1月31日に「通年雇用届」を出し、3月16日〜6月15日に支給を申請します。', link:'https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/tsuunen_koyou.html'},
-  {id:'chinage', p:'setsubi', name:'業務改善助成金', course:'', amt:'かかった費用の 最大4/5（上限 最大600万円）', amtNote:'社内で一番低い時給を50円以上上げることが条件です。上限は、上げる額と人数で変わります', merits:['設備で仕事が速くなり、賃上げの元手をつくれる','最低賃金の引き上げに前もって備えられる'], need:['koyo','nofu','chobo'], cond:'例年、最低賃金が変わる秋の前に受付があります。申請の前に時給を上げたり、設備を買ったりすると対象外です。', link:'https://www.mhlw.go.jp/content/11200000/001693381.pdf'},
-  {id:'jikan', p:'setsubi', name:'働き方改革推進支援助成金', course:'労働時間短縮・年休促進支援コース', amt:'かかった費用の 原則3/4（上限 最大250万円）', amtNote:'勤怠管理のソフトや、仕事を効率よくする機器などが対象です。残業を減らす・休みを取りやすくするといった目標の達成が条件で、上限は目標によって25万〜250万円。賃上げをすると上乗せがあります', merits:['勤怠の記録が正確になり、未払い残業のリスクが減る','休みが取りやすくなり、採用でアピールできる'], need:['koyo','nofu','chobo','zangyo'], cond:'買う前に申請し、交付が決まってから買う必要があります。毎年度、受付期間と予算に限りがあります。', link:'https://www.mhlw.go.jp/content/001696140.pdf'},
-  {id:'age', p:'age', name:'エイジフレンドリー補助金', course:'専門家総合対策コース など', amt:'かかった費用の 1/2〜4/5（上限100万円）', amtNote:'60歳以上の従業員が働いていることが条件です。床の滑り止めや手すり、体の負担を減らす機器などが対象です', merits:['転倒やけがを防ぎ、ベテランが長く安心して働ける','労災が減り、休みや欠員による負担が減る'], need:['nofu'], cond:'例年5月ごろから受付があり、予算に達すると途中で締め切られます。交付が決まる前に買ったものは対象外です。', link:'https://www.mhlw.go.jp/stf/newpage_09940.html'}
+  {id:'tokkai', ps:['koyou'], name:'特定求職者雇用開発助成金', course:'特定就職困難者コース', amt:'1人あたり 60万円', amtNote:'60歳以上の方（ハローワーク等で就職の個別支援を受けている方）や、ひとり親の方などを、ハローワーク等の紹介で雇った場合。週20〜30時間未満の短時間の方は40万円です', merits:['採用の幅が広がり、経験のある人を迎えやすくなる','雇い入れたあとの人件費の負担を軽くできる'], need:['koyo','nofu','keiyaku','chobo'], cond:'ハローワーク等の紹介で雇うことが条件です。2026年5月から、60歳以上の方は原則として「この助成金の対象であること」を明示した紹介を受けた場合に限られます。選考を始める前に、対象になるかを確認しておく必要があります。紹介を受けない応募（オンライン自主応募など）は対象外です。雇ったあと、65歳以上まで、かつ2年以上続けて雇うことも条件です。', link:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/tokutei_konnan.html'},
+  {id:'seishain', ps:['koyou','part'], name:'キャリアアップ助成金', course:'正社員化コース', amt:'1人あたり 40万〜80万円', amtNote:'契約期間のあるパート・契約社員を正社員にした場合。雇ってからの期間などで金額が変わります', merits:['人が定着しやすくなる','求人に「正社員登用あり」と書けて、採用に強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'正社員にする前に、「正社員になれる制度」を就業規則に書き、計画を労働局に出しておく必要があります。正社員にしたあとの給与を、前より3%以上上げることも条件です。これから契約社員として雇う方も、6か月以上たってから正社員にすれば対象になりえます（正社員にする約束をして雇った方は対象外です）。', link:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/package_00007.html'},
+  {id:'ikukyu', ps:['ikukyu'], name:'両立支援等助成金', course:'育児休業等支援コース など', amt:'1人につき 60万円', amtNote:'育休を取ったときに30万円、育休から職場に戻ったときに30万円。1つの会社で2人まで。ほかに、男性が育休を取ったとき（1人目20万円〜）や、休んでいる人の仕事を代わりに担う人に手当を出したときなどにも出ます', merits:['「産休・育休が取れる会社」として、採用で選ばれやすくなる','休む人がいても回る職場の仕組みができ、復帰後も辞めにくくなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'育休を取る前に、本人と面談して復帰までの計画をつくり、仕事の引継ぎをするなど、決められた手順が必要です。育休の制度を就業規則に書いておくことも条件です。産休から続けて育休を取る場合も対象です。', link:'https://www.mhlw.go.jp/content/001716053.pdf'},
+  {id:'muki', ps:['koyou','over50'], name:'65歳超雇用推進助成金', course:'高年齢者無期雇用転換コース', amt:'1人あたり 40万円', amtNote:'1年に10人まで。対象は、50歳以上で定年より前のパート・契約社員です', merits:['ベテランが安心して長く働けて、技術や経験が社内に残る','人手が足りない中でも、経験のある人を手放さずに済む'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'契約を変える前に、「定年まで働ける契約に変える制度」を就業規則に書き、変える日の3か月前までに計画を出しておく必要があります。契約期間のある働き方を、通算1年以上5年以内続けている人が対象です。', link:'https://www.mhlw.go.jp/stf/newpage_55142.html'},
+  {id:'shoyo', ps:['part'], name:'キャリアアップ助成金', course:'賞与・退職金制度導入コース', amt:'1つの事業所につき 40万円', amtNote:'パート・契約社員に賞与（ボーナス）を出す制度を、新しくつくった場合', merits:['パートや契約社員のやる気が上がり、辞めにくくなる','「パートにもボーナスあり」と求人に書けて、採用に強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'パート・契約社員の全員に賞与を出す制度を就業規則に書き、計画を先に出しておく必要があります。賞与は1人5万円以上（6か月分として）などの決まりがあり、そのために基本給や手当を下げることはできません。', link:'https://www.mhlw.go.jp/content/001508011.pdf'},
+  {id:'kaigo', ps:['kaigo'], name:'両立支援等助成金', course:'介護離職防止支援コース', amt:'1人につき 40万円', amtNote:'介護休業を5日以上続けて取り、職場に戻った場合。1つの会社で5人まで。休業を取らなくても、時差出勤・短時間勤務・在宅勤務などの制度を使ってもらった場合に20万〜25万円。パート・契約社員の場合は10万円の上乗せがあります', merits:['介護を理由に、経験のある人が辞めずに済む','「介護と両立できる会社」として、40代・50代の採用にも強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'休業や制度を使う前に、本人と面談して「仕事と介護を両立する計画」をつくる必要があります。介護休業などの制度を就業規則に書いておくことも条件です。', link:'https://www.mhlw.go.jp/content/001716053.pdf'},
+  {id:'chinage', ps:['setsubi'], name:'業務改善助成金', course:'', amt:'かかった費用の 最大4/5（上限 最大600万円）', amtNote:'社内で一番低い時給を50円以上上げることが条件です。上限は、上げる額と人数で変わります', merits:['設備で仕事が速くなり、賃上げの元手をつくれる','最低賃金の引き上げに前もって備えられる'], need:['koyo','nofu','chobo'], cond:'例年、最低賃金が変わる秋の前に受付があります。申請の前に時給を上げたり、設備を買ったりすると対象外です。', link:'https://www.mhlw.go.jp/content/11200000/001693381.pdf'},
+  {id:'jikan', ps:['setsubi'], name:'働き方改革推進支援助成金', course:'労働時間短縮・年休促進支援コース', amt:'かかった費用の 原則3/4（上限 最大250万円）', amtNote:'勤怠管理のソフトや、仕事を効率よくする機器などが対象です。残業を減らす・休みを取りやすくするといった目標の達成が条件で、上限は目標によって25万〜250万円。賃上げをすると上乗せがあります', merits:['勤怠の記録が正確になり、未払い残業のリスクが減る','休みが取りやすくなり、採用でアピールできる'], need:['koyo','nofu','chobo','zangyo'], cond:'買う前に申請し、交付が決まってから買う必要があります。毎年度、受付期間と予算に限りがあります。', link:'https://www.mhlw.go.jp/content/001696140.pdf'},
+  {id:'age', ps:['over60'], name:'エイジフレンドリー補助金', course:'専門家総合対策コース など', amt:'かかった費用の 1/2〜4/5（上限100万円）', amtNote:'60歳以上の従業員が働いていることが条件です。床の滑り止めや手すり、体の負担を減らす機器などが対象です', merits:['転倒やけがを防ぎ、ベテランが長く安心して働ける','労災が減り、休みや欠員による負担が減る'], need:['nofu'], cond:'例年5月ごろから受付があり、予算に達すると途中で締め切られます。交付が決まる前に買ったものは対象外です。', link:'https://www.mhlw.go.jp/stf/newpage_09940.html'},
+  {id:'keizoku', ps:['over60'], name:'65歳超雇用推進助成金', course:'65歳超継続雇用促進コース', amt:'15万〜240万円', amtNote:'定年を65歳以上に引き上げる、定年をなくす、66歳以上まで働ける継続雇用の制度を入れる、などを行った場合。60歳以上の雇用保険の加入者の人数と、引き上げる年齢で金額が変わります', merits:['ベテランに長く働いてもらえ、人手不足に備えられる','「長く働ける会社」として、40代・50代の採用にも強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'定年の引き上げなどを就業規則に定めて実施したあと、実施した月の翌月から4か月以内に申請します。高年齢者の雇用管理に関する取り組みをしていることなども条件です。', link:'https://www.mhlw.go.jp/stf/newpage_52738.html'}
 ];
 const FROM_LETTER = new URLSearchParams(location.search).get('from') === 'letter';
 const A = {}; const P = new Set();
@@ -195,11 +195,11 @@ go.addEventListener('click', show);
 const nameOf = id => BASE.find(x=>x.id===id).ng;
 function show(){
   const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
-  const picked = SUBS.filter(x=>P.has(x.p));
+  const picked = SUBS.filter(x=>x.ps.some(p=>P.has(p)));
   const list = picked.length ? picked : SUBS.filter(x=>['seishain','muki','chinage','jikan'].includes(x.id));
   let h = '<div class="rhead">';
-  if(picked.length){ h += `<h2>使えるかもしれない<br>助成金が <b>${picked.length}つ</b> あります</h2><p>予定していることに合わせて、代表的な助成金と金額の目安をまとめました。どれも、会社の環境が良くなる取り組みにお金が出る制度です。<br>実際に使えるかどうかは、ご相談のときに確認します。</p>`; }
-  else { h += `<h2>こんな助成金があります</h2><p>予定が決まっていなくても、多くの会社で使われている代表的な助成金です。取り組みを決める前に知っておくと、使える場面を逃しません。</p>`; }
+  if(picked.length){ h += `<h2>使えるかもしれない<br>助成金が <b>${picked.length}つ</b> あります</h2><p>あてはまることに合わせて、代表的な助成金と金額の目安をまとめました。どれも、会社の環境が良くなる取り組みにお金が出る制度です。<br>実際に使えるかどうかは、ご相談のときに確認します。</p>`; }
+  else { h += `<h2>こんな助成金があります</h2><p>多くの会社で使われている代表的な助成金です。取り組みを決める前に知っておくと、使える場面を逃しません。</p>`; }
   h += '</div>';
   h += '<p class="chk-note" style="margin:10px 0 16px">※ 金額は、2026年度の制度にもとづく中小企業の目安です。実際の金額は要件や人数などで変わり、支給を約束するものではありません。国の予算やタイミングにより、受付が終わっている場合もあります。</p>';
   list.forEach(x=>{
@@ -230,9 +230,9 @@ function summary(picked, ok, ng, un, form){
   if(!form) L.push('育守法務事務所 御中','');
   if(FROM_LETTER) L.push('（お手紙の書き直し案から）','');
   if(form!=='doc') L.push('30秒チェックの結果をもとに、初回相談（無料）を希望します。','');
-  L.push('■ 気になっていること・考えていること');
+  L.push('■ あてはまること');
   const pp = PLANS.filter(x=>P.has(x.id));
-  if(pp.length) pp.forEach(x=>L.push('・'+x.label.replace(/<br>/g,'')+'（'+SUBS.filter(y=>y.p===x.id).map(y=>y.name).join('・')+'）')); else L.push('・特になし／未定');
+  if(pp.length) pp.forEach(x=>L.push('・'+x.label.replace(/<br>/g,'')+'（'+SUBS.filter(y=>y.ps.includes(x.id)).map(y=>y.name).join('・')+'）')); else L.push('・特になし／未定');
   L.push('','■ 会社の状況');
   BASE.forEach(x=>L.push('・'+x.ng+'：'+({y:'はい',n:'いいえ',u:'わからない'})[A[x.id]]));
   if(!form) L.push('','■ 会社名・お名前・ご連絡先（ご記入ください）','会社名：','お名前：','メールアドレス：');
@@ -243,8 +243,8 @@ function docSummary(){
   const L=[], lab={y:'はい',n:'いいえ',u:'わからない'};
   const pp = PLANS.filter(x=>P.has(x.id));
   if(FROM_LETTER) L.push('（お手紙の書き直し案から）','');
-  L.push('■ 気になっていること・使えそうな助成金');
-  if(pp.length) pp.forEach(x=>{ L.push('・'+x.label.replace(/<br>/g,'')); SUBS.filter(y=>y.p===x.id).forEach(y=>L.push('　→ '+y.name+(y.course?'（'+y.course+'）':'')+'：'+y.amt)); });
+  L.push('■ あてはまること・使えそうな助成金');
+  if(pp.length) pp.forEach(x=>{ L.push('・'+x.label.replace(/<br>/g,'')); SUBS.filter(y=>y.ps.includes(x.id)).forEach(y=>L.push('　→ '+y.name+(y.course?'（'+y.course+'）':'')+'：'+y.amt)); });
   else L.push('・特になし／未定');
   const bad = BASE.filter(x=>A[x.id]==='n'||A[x.id]==='u'), good = BASE.filter(x=>A[x.id]==='y');
   if(bad.length){ L.push('','■ 確認が必要なこと'); bad.forEach(x=>{ L.push('・'+x.ng+'：'+lab[A[x.id]]); L.push('　→ '+x.why); }); }
