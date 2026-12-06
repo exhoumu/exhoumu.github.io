@@ -175,6 +175,7 @@ const SUBS = [
   {id:'jikan', p:'setsubi', name:'働き方改革推進支援助成金', course:'労働時間短縮・年休促進支援コース', amt:'かかった費用の 原則3/4（上限 最大250万円）', amtNote:'勤怠管理のソフトや、仕事を効率よくする機器などが対象です。残業を減らす・休みを取りやすくするといった目標の達成が条件で、上限は目標によって25万〜250万円。賃上げをすると上乗せがあります', merits:['勤怠の記録が正確になり、未払い残業のリスクが減る','休みが取りやすくなり、採用でアピールできる'], need:['koyo','nofu','chobo','zangyo'], cond:'買う前に申請し、交付が決まってから買う必要があります。毎年度、受付期間と予算に限りがあります。', link:'https://www.mhlw.go.jp/content/001696140.pdf'},
   {id:'age', p:'age', name:'エイジフレンドリー補助金', course:'専門家総合対策コース など', amt:'かかった費用の 1/2〜4/5（上限100万円）', amtNote:'60歳以上の従業員が働いていることが条件です。床の滑り止めや手すり、体の負担を減らす機器などが対象です', merits:['転倒やけがを防ぎ、ベテランが長く安心して働ける','労災が減り、休みや欠員による負担が減る'], need:['nofu'], cond:'例年5月ごろから受付があり、予算に達すると途中で締め切られます。交付が決まる前に買ったものは対象外です。', link:'https://www.mhlw.go.jp/stf/newpage_09940.html'}
 ];
+const FROM_LETTER = new URLSearchParams(location.search).get('from') === 'letter';
 const A = {}; const P = new Set();
 const plans = document.getElementById('plans');
 plans.innerHTML = PLANS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="false">${x.label}</button>`).join('');
@@ -228,6 +229,7 @@ function summary(picked, ok, ng, un, form){
   if(form==='doc') return docSummary();
   const L=[];
   if(!form) L.push('育守法務事務所 御中','');
+  if(FROM_LETTER) L.push('（お手紙の書き直し案から）','');
   if(form!=='doc') L.push('30秒チェックの結果をもとに、初回相談（無料）を希望します。','');
   L.push('■ 気になっていること・考えていること');
   const pp = PLANS.filter(x=>P.has(x.id));
@@ -241,6 +243,7 @@ function summary(picked, ok, ng, un, form){
 function docSummary(){
   const L=[], lab={y:'はい',n:'いいえ',u:'わからない'};
   const pp = PLANS.filter(x=>P.has(x.id));
+  if(FROM_LETTER) L.push('（お手紙の書き直し案から）','');
   L.push('■ 気になっていること・使えそうな助成金');
   if(pp.length) pp.forEach(x=>{ L.push('・'+x.label.replace(/<br>/g,'')); SUBS.filter(y=>y.p===x.id).forEach(y=>L.push('　→ '+y.name+(y.course?'（'+y.course+'）':'')+'：'+y.amt)); });
   else L.push('・特になし／未定');
