@@ -1,6 +1,5 @@
 User-agent: *
 Disallow: /files/
-Disallow: /blog/src/
-Disallow: /blog/build.py
+Disallow: /blog/
 
 Sitemap: https://exhoumu.github.io/sitemap.xml
