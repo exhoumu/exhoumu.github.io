@@ -212,7 +212,12 @@ function show(){
   });
   const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
   document.getElementById('labor').style.display='block';
+  if(FROM_LETTER){
+    document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、具体的にご案内します。</p><a class="btn" id="mailGo" href="#" style="display:block;text-align:center;font-size:20px;padding:20px 16px">この結果をメールで送る</a><small>押すと、この結果が入ったメールが開きます。会社名だけ入れて、そのまま送っていただければ大丈夫です。</small><p style="margin:16px 0 0;font-size:13px;line-height:1.8;color:#DCE2EE">メールが開かない場合は、<button type="button" id="copyGo" style="background:none;border:1px solid #C9B78A;color:#C9B78A;padding:2px 10px;font-size:13px;cursor:pointer">結果をコピー</button> して、ex.houmu@gmail.com あてに貼り付けて送ってください。<br>フォームから送る場合は <a id="formGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A">こちら</a></p><a id="docGo" href="#" style="display:none"></a></div>`;
+    document.getElementById('copyGo').addEventListener('click', ()=>{ const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y'); const t=summary(lastPicked, ok, ng, un); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('copyGo').textContent='コピーしました';}).catch(()=>{window.prompt('この文をコピーしてください', t);}); });
+  } else {
   document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、札幌市厚別区の社会保険労務士が具体的にご案内します。助成金の申請は着手金なし・成功報酬です。</p><div class="row"><a class="btn" id="formGo" href="#" target="_blank" rel="noopener">この結果で相談する（フォーム）</a><a class="btn sub" id="mailGo" href="#">メールで相談する</a></div><small>どちらも、この結果が入力された状態で開きます。お名前とご連絡先だけ入れて送ってください。</small><p style="margin:18px 0 0;font-size:15px;line-height:1.8">まずは資料を見てみたい方は　<a id="docGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A;font-weight:600">資料請求（PDF）→</a><br><span style="font-size:13px;color:#B8C2D6">事務所案内と「顧問契約で変わること」を、この結果と一緒にメールでお送りします。</span></p></div>`;
+  }
   updateLinks();
   r.scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -231,7 +236,7 @@ function updateLinks(){
   const picked = lastPicked;
   const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
   const txt = summary(picked, ok, ng, un);
-  document.getElementById('mailGo').href = 'mailto:ex.houmu@gmail.com?subject=' + encodeURIComponent('【30秒チェック】結果をもとに相談したい') + '&body=' + encodeURIComponent(txt);
+  document.getElementById('mailGo').href = 'mailto:ex.houmu@gmail.com?subject=' + encodeURIComponent(FROM_LETTER?'【30秒チェック】結果を送ります（お手紙の件）':'【30秒チェック】結果をもとに相談したい') + '&body=' + encodeURIComponent(txt);
   document.getElementById('formGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLScL5SvfhChUnfJKygrNnXuP_KBU9Hcldvt1UHSblvse-y-Cog/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.578792485=' + encodeURIComponent(summary(picked, ok, ng, un, true));
   document.getElementById('docGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLSfvN-a86iv_raDTc4XyR5IH_K8_LavKqXG-lcxIQ2-PPBE6tA/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.2145931262=' + encodeURIComponent(summary(picked, ok, ng, un, 'doc'));
 }
@@ -245,7 +250,8 @@ function summary(picked, ok, ng, un, form){
   const pp = PLANS.filter(x=>P.has(x.id));
   if(pp.length) pp.forEach(x=>L.push('・'+x.label.replace(/<br>/g,'')+'（'+SUBS.filter(y=>y.ps.includes(x.id)).map(y=>y.name+(y.course?'（'+y.course+'）':'')).join('・')+'）')); else L.push('・特になし／未定');
   if(Object.keys(A).length){ L.push('','■ 簡単な労務管理チェック'); BASE.forEach(x=>L.push('・'+x.ng+'：'+(({y:'はい',n:'いいえ',u:'わからない'})[A[x.id]]||'未回答'))); }
-  if(!form) L.push('','■ 会社名・お名前・ご連絡先（ご記入ください）','会社名：','お名前：','メールアドレス：');
+  if(!form && FROM_LETTER) L.push('','会社名：');
+  else if(!form) L.push('','■ 会社名・お名前・ご連絡先（ご記入ください）','会社名：','お名前：','メールアドレス：');
   else if(form!=='doc') L.push('','（ご相談したいことがあれば、この下にご自由にお書きください）');
   return L.join('\n');
 }
