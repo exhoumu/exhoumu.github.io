@@ -51,7 +51,6 @@ def head(title, desc, url, depth='../'):
     return f'''<!doctype html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -73,9 +72,9 @@ def head(title, desc, url, depth='../'):
 .bl .eb{{margin:0;font-size:12px;letter-spacing:.2em;color:#7A6230}}
 .bl h1{{font-family:'Noto Serif JP',serif;font-weight:600;font-size:32px;line-height:1.6;letter-spacing:.04em;margin:10px 0 6px}}
 .bl .date{{font-size:13px;color:#355269;margin:0 0 36px}}
-.art{{font-size:16.5px;line-height:2.05}}
+.art{{font-size:18.5px;line-height:2.0}}
 .art p{{margin:0 0 1.5em}}
-.art h2{{font-family:'Noto Serif JP',serif;font-weight:600;font-size:22px;line-height:1.6;margin:2.4em 0 .9em;padding-bottom:10px;border-bottom:1px solid #D9D2BF}}
+.art h2{{font-family:'Noto Serif JP',serif;font-weight:600;font-size:24px;line-height:1.6;margin:2.2em 0 .8em;padding-bottom:10px;border-bottom:1px solid #D9D2BF}}
 .art ul{{margin:0 0 1.5em;padding-left:1.3em}}
 .art li{{margin:.3em 0}}
 .art a{{color:#0D1B42}}
@@ -93,7 +92,7 @@ def head(title, desc, url, depth='../'):
 .list .d{{font-size:13px;color:#355269}}
 .list .x{{font-size:14.5px;color:#355269;margin-top:4px;line-height:1.8}}
 .back{{margin:40px 0 0;font-size:14px}}
-@media (max-width:640px){{.bl{{padding:40px 0 64px}}.bl h1{{font-size:24px}}.art{{font-size:16px}}.cta{{padding:24px 20px}}}}
+@media (max-width:640px){{.bl{{padding:40px 0 64px}}.bl h1{{font-size:26px}}.art{{font-size:18px;line-height:1.95}}.art h2{{font-size:21px}}.cta{{padding:24px 20px}}}}
 </style>
 </head>
 <body>
@@ -178,7 +177,7 @@ def main():
     if not items:
         items = '<li style="padding:24px 4px;color:#355269">記事は準備中です。</li>'
     idx = head('ブログ｜育守法務事務所', '札幌の社会保険労務士事務所「育守法務事務所」のブログ。人事労務・助成金・組織づくりのことを書いています。', f'{SITE}/blog/')
-    idx += f'      <p class="eb">BLOG</p>\n      <h1>ブログ</h1>\n      <p class="date">人事労務・助成金・組織づくりのこと、開業準備の記録を書いています。</p>\n      <ul class="list">{items}</ul>\n' + FOOT
+    idx += f'      <p class="eb">BLOG</p>\n      <h1>ブログ</h1>\n      <p class="date">人が辞めない会社、人が集まる会社をつくるための、人事労務・助成金・組織づくりのことを書いています。</p>\n      <ul class="list">{items}</ul>\n' + FOOT
     open(os.path.join(B, 'index.html'), 'w', encoding='utf-8').write(idx)
     # sitemap
     sm = os.path.join(ROOT, 'sitemap.xml')
