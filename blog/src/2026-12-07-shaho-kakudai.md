@@ -5,6 +5,7 @@ slug: shaho-kakudai
 description: 「年収106万円の壁」がなくなり、社会保険に入る会社の範囲も2027年から段階的に広がります。小さな会社ほど、早めに知っておきたい話です。
 cta: contact
 status: draft
+category: seisansei
 ---
 「うちは人数が少ないから、パートさんは社会保険に入らなくていい」。今はそれで合っている会社も、数年後には変わります。
 
