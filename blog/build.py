@@ -183,7 +183,7 @@ def cta(kind, d):
         return f'<div class="cta"><p>事務所案内と「顧問契約で変わること」をまとめた資料を、PDFでお送りします。</p><a class="b" href="{SHIRYO}">資料請求（PDF）</a>{pre}</div>'
     return f'<div class="cta"><p>人事や労務のことで気になることがあれば、お気軽にご相談ください。</p><a class="b" href="../index.html#contact">ご相談・お問い合わせ</a>{pre}</div>'
 
-BY = '<div class="by"><img src="../img/inaishi.jpg" alt="稲石 楓季"><p><strong>稲石 楓季</strong>（いないし ふうき）<br>社会保険労務士。育守法務事務所 代表。社会保険労務士法人で3年間、実務を経験。</p></div>'
+BY = '<div class="by"><img src="../img/inaishi.jpg" alt="稲石 楓季"><p><strong>稲石 楓季</strong>（いないし ふうき）<br>社会保険労務士。育守法務事務所 代表。大手社会保険労務士法人で3年間、実務を経験。</p></div>'
 
 def ymd(d): return f'{d.year}年{d.month}月{d.day}日'
 
