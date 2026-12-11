@@ -192,7 +192,7 @@ def main():
     if not os.environ.get('PREVIEW'):
         posts = [p for p in posts if p.get('status', 'publish') == 'publish']
     posts.sort(key=lambda p: (p['d'], p['slug']), reverse=True)
-    for f in glob.glob(os.path.join(B, '*.html')):
+    for f in glob.glob(os.path.join(B, '*.html')) + glob.glob(os.path.join(B, 'latest.json')):
         os.remove(f)
     for p in posts:
         if p.get('category') not in CATN:
@@ -218,6 +218,10 @@ def main():
     idx = head('ブログ｜育守法務事務所', '札幌の社会保険労務士事務所「育守法務事務所」のブログ。採用・定着・生産性の3つのテーマで、人事労務・助成金・組織づくりのことを書いています。', f'{SITE}/blog/')
     idx += f'      <p class="eb">BLOG</p>\n      <h1>ブログ</h1>\n      <p class="date">人が集まり、辞めずに育ち、少ない人数でも利益を出せる会社へ。<br>「採用」「定着」「生産性」の3つのテーマで書いています。気になるテーマから読んでみてください。</p>\n      {tabs}\n      {secs}\n' + FOOT
     open(os.path.join(B, 'index.html'), 'w', encoding='utf-8').write(idx)
+    # トップページの「ブログの新着」用（index.html が読み込む）
+    import json
+    latest = [{'title': p['title'], 'date': ymd(p['d']), 'url': f"blog/{p['slug']}.html", 'cat': CATN[p['category']][1]} for p in posts[:3]]
+    open(os.path.join(B, 'latest.json'), 'w', encoding='utf-8').write(json.dumps(latest, ensure_ascii=False, indent=1))
     # sitemap
     sm = os.path.join(ROOT, 'sitemap.xml')
     s = open(sm, encoding='utf-8').read()

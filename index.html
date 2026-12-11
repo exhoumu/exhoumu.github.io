@@ -248,6 +248,41 @@
     </div>
   </section>
 
+  <section id="blog-new" class="sec" style="padding-top: 0">
+    <style>
+    .bn{max-width:880px;margin:0;border-top:1px solid #D9D2BF}
+    .bn a{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;align-items:baseline;padding:18px 4px;border-bottom:1px solid #D9D2BF;color:#0D1B42;text-decoration:none}
+    .bn .d{font-size:13.5px;color:#355269;letter-spacing:.04em}
+    .bn .d span{display:inline-block;margin-left:8px;font-size:12px;color:#7A6230;border:1px solid #C9B78A;padding:0 7px;border-radius:2px}
+    .bn .t{font-family:'Noto Serif JP',serif;font-weight:600;font-size:18px;line-height:1.6}
+    .bn-more{max-width:880px;margin:18px 0 0;text-align:right;font-size:14.5px}
+    @media (max-width:640px){.bn a{grid-template-columns:1fr}.bn .t{font-size:17px}}
+    </style>
+    <div class="wrap">
+      <p class="eyebrow">BLOG</p>
+      <h2 class="h2">ブログの新しい記事</h2>
+      <div class="bn" id="bn-list"><a href="blog/"><span class="d">ブログ</span><span class="t">記事の一覧を見る</span></a></div>
+      <p class="bn-more"><a href="blog/" style="color: #0D1B42">ブログの一覧へ →</a></p>
+    </div>
+    <script>
+    (function(){
+      var el=document.getElementById('bn-list');
+      if(!el||!window.fetch)return;
+      fetch('blog/latest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(a){
+        if(!a||!a.length)return;
+        el.innerHTML='';
+        a.forEach(function(p){
+          var x=document.createElement('a');x.href=p.url;
+          var d=document.createElement('span');d.className='d';d.textContent=p.date;
+          var c=document.createElement('span');c.textContent=p.cat;d.appendChild(c);
+          var t=document.createElement('span');t.className='t';t.textContent=p.title;
+          x.appendChild(d);x.appendChild(t);el.appendChild(x);
+        });
+      }).catch(function(){});
+    })();
+    </script>
+  </section>
+
   <section id="contact" class="sec deep">
     <div class="wrap" style="max-width: 800px">
       <div style="text-align: center">
