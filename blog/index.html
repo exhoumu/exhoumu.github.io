@@ -53,6 +53,18 @@
 .ctab a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border:1.5px solid #0D1B42;color:#0D1B42;text-decoration:none;font-family:'Noto Serif JP',serif;font-weight:600;font-size:20px;letter-spacing:.14em}
 .ctab a small{font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:12px;color:#355269;letter-spacing:.05em}
 .cs{padding-top:48px;scroll-margin-top:72px}
+.srch{margin:28px 0 20px}
+.srch label{display:block;font-size:14px;color:#355269;margin:0 0 8px}
+.srch .row{display:flex;border:1.5px solid #0D1B42;background:#fff}
+.srch input{flex:1;min-width:0;border:0;padding:0 14px;min-height:50px;font-size:17px;font-family:inherit;color:#0D1B42;background:transparent}
+.srch input:focus{outline:none}
+.srch .row:focus-within{box-shadow:0 0 0 3px #C9B78A}
+.srch button{border:0;background:#0D1B42;color:#F7F4EA;padding:0 20px;font-size:15px;font-family:inherit;letter-spacing:.08em;cursor:pointer}
+.srch .hint{margin:8px 0 0;font-size:13px;color:#355269}
+.srch .hint a{color:#0D1B42;margin-right:10px}
+#sr{margin:0 0 8px}
+#sr .n{font-size:14px;color:#355269;margin:0 0 8px}
+#sr .bll .t mark,#sr .bll .x mark{background:#F1E3B5;color:inherit}
 .ck{margin:0;font-size:13px;color:#7A6230;letter-spacing:.12em}
 .ch{font-family:'Noto Serif JP',serif;font-weight:600;font-size:26px;margin:4px 0 6px}
 .cx{margin:0 0 18px;font-size:15px;color:#355269;line-height:1.8}
@@ -79,8 +91,29 @@
       <p class="eb">BLOG</p>
       <h1>ブログ</h1>
       <p class="date">人が集まり、辞めずに育ち、少ない人数でも利益を出せる会社へ。<br>「採用」「定着」「生産性」の3つのテーマで書いています。気になるテーマから読んでみてください。</p>
+      <form class="srch" role="search" onsubmit="return false"><label for="q">キーワードで記事をさがす</label><div class="row"><input id="q" type="search" placeholder="例：助成金、求人票、有給" autocomplete="off" enterkeyhint="search"><button type="button" id="qb">検索</button></div><p class="hint">たとえば：<a href="?q=助成金">助成金</a><a href="?q=求人票">求人票</a><a href="?q=社会保険">社会保険</a><a href="?q=退職">退職</a></p></form><div id="sr" hidden></div>
       <nav class="ctab" aria-label="テーマ"><a href="#saiyo">採用<small>1本</small></a><a href="#teichaku">定着<small>2本</small></a><a href="#seisansei">生産性<small>1本</small></a></nav>
       <section class="cs" id="saiyo"><p class="ck">人が集まる会社に</p><h2 class="ch">採用の記事</h2><p class="cx">求人票の書き方、採用ページ、面接、若い世代に選ばれるために。</p><ul class="bll"><li><a href="hellowork-kyujinhyo.html"><div class="d">2026年12月12日</div><div class="t">ハローワークで人が来ない求人票、まず直す3つの欄</div><div class="x">ハローワークに求人を出しても人が来ないとき、まず見直したいのは求人票の中身です。職種名・仕事内容の最初の3行・賃金の見せ方の3つを、今日からできる直し方で紹介します。</div></a></li></ul></section><section class="cs" id="teichaku"><p class="ck">人が辞めない会社に</p><h2 class="ch">定着の記事</h2><p class="cx">入社後の受け入れ、面談、職場の人間関係、休みやすさ、評価と給与。</p><ul class="bll"><li><a href="taishokusha-kiroku.html"><div class="d">2026年12月10日</div><div class="t">退職者の記録、見返していますか。次の退職を防ぐヒント</div><div class="x">退職した社員の名簿や給与の記録は、保存するだけになっていませんか。並べて見返すと、次に辞めそうな人や、会社の弱いところが見えてきます。今日からできる見返し方を書きました。</div></a></li><li><a href="otsubone.html"><div class="d">2026年12月10日</div><div class="t">「お局さん」は、人ではなく職場の仕組みから生まれる</div><div class="x">若手がすぐ辞める、ベテランの機嫌で現場が動く。その原因は性格ではなく「その人しか分からない仕事」が多いことかもしれません。今日からできる防ぎ方を書きました。</div></a></li></ul></section><section class="cs" id="seisansei"><p class="ck">少ない人数でも利益を出せる会社に</p><h2 class="ch">生産性の記事</h2><p class="cx">仕事の進め方、デジタル化、助成金、社会保険や法改正への備え。</p><ul class="bll"><li><a href="shaho-kakudai.html"><div class="d">2026年12月11日</div><div class="t">パートの社会保険、2035年には会社の人数に関係なく対象に</div><div class="x">「年収106万円の壁」は2026年10月になくなり、社会保険に入る会社の範囲も2027年10月から段階的に広がります。小さな会社ほど、早めに知っておきたい話です。</div></a></li></ul></section>
+<script>
+(function(){var D=null,q=document.getElementById('q'),sr=document.getElementById('sr');
+function nz(t){t=(t||'').normalize('NFKC').toLowerCase();return t.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+function es(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hl(t,ws){t=es(t);ws.forEach(function(w){if(!w)return;var re=new RegExp(es(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,function(m){return'<mark>'+m+'</mark>'})});return t}
+function run(){var v=q.value.trim();if(!v){sr.hidden=true;sr.innerHTML='';return}
+if(!D){fetch('search.json').then(function(r){return r.json()}).then(function(j){D=j;j.forEach(function(p){p.k=nz(p.title+' '+p.cat+' '+p.desc+' '+p.text)});run()}).catch(function(){sr.hidden=false;sr.innerHTML='<p class="n">検索を読み込めませんでした。下のテーマから記事をお探しください。</p>'});return}
+var raw=v.split(/[\s\u3000]+/).filter(Boolean),ws=raw.map(nz);
+var hits=D.filter(function(p){return ws.every(function(w){return p.k.indexOf(w)>=0})});
+hits.forEach(function(p){p.s=ws.reduce(function(a,w){return a+(nz(p.title).indexOf(w)>=0?3:0)+(nz(p.desc).indexOf(w)>=0?1:0)},0)});
+hits.sort(function(a,b){return b.s-a.s});
+sr.hidden=false;
+if(!hits.length){sr.innerHTML='<p class="n">「'+es(v)+'」を含む記事は、まだありません。ほかの言葉でお試しいただくか、下のテーマからお探しください。</p>';return}
+sr.innerHTML='<p class="n">「'+es(v)+'」を含む記事：'+hits.length+'本</p><ul class="bll">'+hits.map(function(p){return'<li><a href="'+p.url+'"><div class="d">'+p.date+'・'+p.cat+'</div><div class="t">'+hl(p.title,raw)+'</div><div class="x">'+hl(p.desc,raw)+'</div></a></li>'}).join('')+'</ul>'}
+var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,250)});
+document.getElementById('qb').addEventListener('click',function(){run();q.blur()});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run();q.blur()}});
+var u=new URLSearchParams(location.search).get('q');if(u){q.value=u;run()}
+})();
+</script>
     </div>
   </main>
   <footer class="ft">

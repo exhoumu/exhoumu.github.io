@@ -9,6 +9,7 @@ blog/src/*.md（先頭にメタ情報）から blog/*.html と blog/index.html �
   cta: check / contact / shiryo / none のどれか（記事の最後の案内。none は案内なし）
   status: publish または draft（draftは出力しない）
   category: saiyo（採用） / teichaku（定着） / seisansei（生産性） のどれか
+blog/search.json（ブログ内検索用）も作る。
 本文：段落は空行で区切る。「## 」で見出し、「- 」で箇条書き、**太字**、[文字](URL)。
 使い方: python3 blog/build.py （リポジトリのルートで実行）
 """
@@ -115,6 +116,18 @@ def head(title, desc, url, depth='../'):
 .ctab a{{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border:1.5px solid #0D1B42;color:#0D1B42;text-decoration:none;font-family:'Noto Serif JP',serif;font-weight:600;font-size:20px;letter-spacing:.14em}}
 .ctab a small{{font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:12px;color:#355269;letter-spacing:.05em}}
 .cs{{padding-top:48px;scroll-margin-top:72px}}
+.srch{{margin:28px 0 20px}}
+.srch label{{display:block;font-size:14px;color:#355269;margin:0 0 8px}}
+.srch .row{{display:flex;border:1.5px solid #0D1B42;background:#fff}}
+.srch input{{flex:1;min-width:0;border:0;padding:0 14px;min-height:50px;font-size:17px;font-family:inherit;color:#0D1B42;background:transparent}}
+.srch input:focus{{outline:none}}
+.srch .row:focus-within{{box-shadow:0 0 0 3px #C9B78A}}
+.srch button{{border:0;background:#0D1B42;color:#F7F4EA;padding:0 20px;font-size:15px;font-family:inherit;letter-spacing:.08em;cursor:pointer}}
+.srch .hint{{margin:8px 0 0;font-size:13px;color:#355269}}
+.srch .hint a{{color:#0D1B42;margin-right:10px}}
+#sr{{margin:0 0 8px}}
+#sr .n{{font-size:14px;color:#355269;margin:0 0 8px}}
+#sr .bll .t mark,#sr .bll .x mark{{background:#F1E3B5;color:inherit}}
 .ck{{margin:0;font-size:13px;color:#7A6230;letter-spacing:.12em}}
 .ch{{font-family:'Noto Serif JP',serif;font-weight:600;font-size:26px;margin:4px 0 6px}}
 .cx{{margin:0 0 18px;font-size:15px;color:#355269;line-height:1.8}}
@@ -185,6 +198,29 @@ def cta(kind, d):
 
 BY = '<div class="by"><img src="../img/inaishi.jpg" alt="稲石 楓季"><p><strong>稲石 楓季</strong>（いないし ふうき）<br>社会保険労務士。育守法務事務所 代表。大手社会保険労務士法人で3年間、実務を経験。</p></div>'
 
+# ブログ内検索（blog/index.html に入れる。blog/search.json を読む）
+SRCH = '''<form class="srch" role="search" onsubmit="return false"><label for="q">キーワードで記事をさがす</label><div class="row"><input id="q" type="search" placeholder="例：助成金、求人票、有給" autocomplete="off" enterkeyhint="search"><button type="button" id="qb">検索</button></div><p class="hint">たとえば：<a href="?q=助成金">助成金</a><a href="?q=求人票">求人票</a><a href="?q=社会保険">社会保険</a><a href="?q=退職">退職</a></p></form><div id="sr" hidden></div>'''
+SRCH_JS = r'''<script>
+(function(){var D=null,q=document.getElementById('q'),sr=document.getElementById('sr');
+function nz(t){t=(t||'').normalize('NFKC').toLowerCase();return t.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+function es(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hl(t,ws){t=es(t);ws.forEach(function(w){if(!w)return;var re=new RegExp(es(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,function(m){return'<mark>'+m+'</mark>'})});return t}
+function run(){var v=q.value.trim();if(!v){sr.hidden=true;sr.innerHTML='';return}
+if(!D){fetch('search.json').then(function(r){return r.json()}).then(function(j){D=j;j.forEach(function(p){p.k=nz(p.title+' '+p.cat+' '+p.desc+' '+p.text)});run()}).catch(function(){sr.hidden=false;sr.innerHTML='<p class="n">検索を読み込めませんでした。下のテーマから記事をお探しください。</p>'});return}
+var raw=v.split(/[\s\u3000]+/).filter(Boolean),ws=raw.map(nz);
+var hits=D.filter(function(p){return ws.every(function(w){return p.k.indexOf(w)>=0})});
+hits.forEach(function(p){p.s=ws.reduce(function(a,w){return a+(nz(p.title).indexOf(w)>=0?3:0)+(nz(p.desc).indexOf(w)>=0?1:0)},0)});
+hits.sort(function(a,b){return b.s-a.s});
+sr.hidden=false;
+if(!hits.length){sr.innerHTML='<p class="n">「'+es(v)+'」を含む記事は、まだありません。ほかの言葉でお試しいただくか、下のテーマからお探しください。</p>';return}
+sr.innerHTML='<p class="n">「'+es(v)+'」を含む記事：'+hits.length+'本</p><ul class="bll">'+hits.map(function(p){return'<li><a href="'+p.url+'"><div class="d">'+p.date+'・'+p.cat+'</div><div class="t">'+hl(p.title,raw)+'</div><div class="x">'+hl(p.desc,raw)+'</div></a></li>'}).join('')+'</ul>'}
+var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,250)});
+document.getElementById('qb').addEventListener('click',function(){run();q.blur()});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run();q.blur()}});
+var u=new URLSearchParams(location.search).get('q');if(u){q.value=u;run()}
+})();
+</script>'''
+
 def ymd(d): return f'{d.year}年{d.month}月{d.day}日'
 
 def main():
@@ -192,7 +228,7 @@ def main():
     if not os.environ.get('PREVIEW'):
         posts = [p for p in posts if p.get('status', 'publish') == 'publish']
     posts.sort(key=lambda p: (p['d'], p['slug']), reverse=True)
-    for f in glob.glob(os.path.join(B, '*.html')) + glob.glob(os.path.join(B, 'latest.json')):
+    for f in glob.glob(os.path.join(B, '*.html')) + glob.glob(os.path.join(B, 'latest.json')) + glob.glob(os.path.join(B, 'search.json')):
         os.remove(f)
     for p in posts:
         if p.get('category') not in CATN:
@@ -216,12 +252,19 @@ def main():
         items = ''.join(li(p) for p in ps) or '<li style="padding:24px 4px;color:#355269">記事は準備中です。</li>'
         secs += f'<section class="cs" id="{c[0]}"><p class="ck">{c[2]}</p><h2 class="ch">{c[1]}の記事</h2><p class="cx">{c[3]}</p><ul class="bll">{items}</ul></section>'
     idx = head('ブログ｜育守法務事務所', '札幌の社会保険労務士事務所「育守法務事務所」のブログ。採用・定着・生産性の3つのテーマで、人事労務・助成金・組織づくりのことを書いています。', f'{SITE}/blog/')
-    idx += f'      <p class="eb">BLOG</p>\n      <h1>ブログ</h1>\n      <p class="date">人が集まり、辞めずに育ち、少ない人数でも利益を出せる会社へ。<br>「採用」「定着」「生産性」の3つのテーマで書いています。気になるテーマから読んでみてください。</p>\n      {tabs}\n      {secs}\n' + FOOT
+    idx += f'      <p class="eb">BLOG</p>\n      <h1>ブログ</h1>\n      <p class="date">人が集まり、辞めずに育ち、少ない人数でも利益を出せる会社へ。<br>「採用」「定着」「生産性」の3つのテーマで書いています。気になるテーマから読んでみてください。</p>\n      {SRCH}\n      {tabs}\n      {secs}\n{SRCH_JS}\n' + FOOT
     open(os.path.join(B, 'index.html'), 'w', encoding='utf-8').write(idx)
     # トップページの「ブログの新着」用（index.html が読み込む）
     import json
     latest = [{'title': p['title'], 'date': ymd(p['d']), 'url': f"blog/{p['slug']}.html", 'cat': CATN[p['category']][1]} for p in posts[:3]]
     open(os.path.join(B, 'latest.json'), 'w', encoding='utf-8').write(json.dumps(latest, ensure_ascii=False, indent=1))
+    # ブログ内検索用（blog/index.html が読み込む）
+    def plain(b):
+        b = re.sub(r'\[(.+?)\]\((.+?)\)', r'\1', b)
+        b = re.sub(r'[#*]|【代表の一言】', '', b)
+        return re.sub(r'\s+', ' ', b).strip()
+    srch = [{'title': p['title'], 'date': ymd(p['d']), 'url': f"{p['slug']}.html", 'cat': CATN[p['category']][1], 'desc': p['description'], 'text': plain(p['body'])} for p in posts]
+    open(os.path.join(B, 'search.json'), 'w', encoding='utf-8').write(json.dumps(srch, ensure_ascii=False))
     # sitemap
     sm = os.path.join(ROOT, 'sitemap.xml')
     s = open(sm, encoding='utf-8').read()
