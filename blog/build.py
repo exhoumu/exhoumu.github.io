@@ -9,6 +9,7 @@ blog/src/*.md（先頭にメタ情報）から blog/*.html と blog/index.html �
   cta: check / contact / shiryo / none のどれか（記事の最後の案内。none は案内なし）
   status: publish または draft（draftは出力しない）
   category: saiyo（採用） / teichaku（定着） / seisansei（生産性） のどれか
+            （書道など代表個人の記事は daihyo。3つのテーマの数には入らず、一覧の小さな枠に出る）
 blog/search.json（ブログ内検索用）も作る。
 本文：段落は空行で区切る。「## 」で見出し、「- 」で箇条書き、**太字**、[文字](URL)。
 使い方: python3 blog/build.py （リポジトリのルートで実行）
@@ -25,7 +26,9 @@ CATS = [
     ('teichaku', '定着', '人が辞めない会社に', '入社後の受け入れ、面談、職場の人間関係、休みやすさ、評価と給与。'),
     ('seisansei', '生産性', '少ない人数でも利益を出せる会社に', '仕事の進め方、デジタル化、助成金、社会保険や法改正への備え。'),
 ]
-CATN = {c[0]: c for c in CATS}
+# 3つのテーマとは別の、代表個人の記事（書道など）。ブログ一覧では3つの四角の下に小さな枠で出す
+ME = ('daihyo', '代表個人のこと', '代表のこと', '書道のことなど、代表 稲石の個人的なお話です。')
+CATN = {c[0]: c for c in CATS + [ME]}
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -115,6 +118,13 @@ def head(title, desc, url, depth='../'):
 .ctab{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 8px}}
 .ctab a{{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border:1.5px solid #0D1B42;color:#0D1B42;text-decoration:none;font-family:'Noto Serif JP',serif;font-weight:600;font-size:20px;letter-spacing:.14em}}
 .ctab a small{{font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:12px;color:#355269;letter-spacing:.05em}}
+.me{{margin:20px 0 0;border:1px solid #D9D2BF;background:#FBF9F3;padding:14px 18px 6px;scroll-margin-top:72px}}
+.me .mh{{margin:0 0 4px;font-size:13px;letter-spacing:.14em;color:#7A6230}}
+.me ul{{list-style:none;margin:0;padding:0}}
+.me li{{border-top:1px solid #E6E0CF}}
+.me li:first-child{{border-top:0}}
+.me a{{display:block;padding:10px 0;color:#0D1B42;text-decoration:none;font-size:15px;line-height:1.7}}
+.me a span{{display:block;font-size:12px;color:#355269}}
 .cs{{padding-top:48px;scroll-margin-top:72px}}
 .srch{{margin:28px 0 20px}}
 .srch label{{display:block;font-size:14px;color:#355269;margin:0 0 8px}}
@@ -232,7 +242,7 @@ def main():
         os.remove(f)
     for p in posts:
         if p.get('category') not in CATN:
-            raise SystemExit(f"category がない／違う: {p['slug']}（saiyo / teichaku / seisansei）")
+            raise SystemExit(f"category がない／違う: {p['slug']}（saiyo / teichaku / seisansei / daihyo）")
     for p in posts:
         url = f"{SITE}/blog/{p['slug']}.html"
         h = head(f"{p['title']}｜育守法務事務所", p['description'], url)
@@ -241,11 +251,14 @@ def main():
         relh = ''
         if rel:
             relh = f'<div class="rel"><p class="rh">「{c[1]}」のほかの記事</p><ul class="bll">' + ''.join(f'<li><a href="{q["slug"]}.html"><div class="d">{ymd(q["d"])}</div><div class="t">{inline(q["title"])}</div></a></li>' for q in rel) + f'</ul><p class="back" style="margin-top:16px"><a href="./#{c[0]}">「{c[1]}」の記事をすべて見る →</a></p></div>'
-        h += f'      <p class="eb"><a class="cat" href="./#{c[0]}">{c[1]}の記事</a></p>\n      <h1>{inline(p["title"])}</h1>\n      <p class="date">{ymd(p["d"])}</p>\n'
+        h += f'      <p class="eb"><a class="cat" href="./#{c[0]}">{c[1] if c is ME else c[1] + 'の記事'}</a></p>\n      <h1>{inline(p["title"])}</h1>\n      <p class="date">{ymd(p["d"])}</p>\n'
         h += f'      <div class="art">\n{md(p["body"])}\n      </div>\n      {cta(p.get("cta","contact"), p["d"])}\n      {BY}\n      {relh}\n      <p class="back"><a href="./">← ブログの一覧へ</a></p>\n' + FOOT
         open(os.path.join(B, p['slug'] + '.html'), 'w', encoding='utf-8').write(h)
     def li(p): return f'<li><a href="{p["slug"]}.html"><div class="d">{ymd(p["d"])}</div><div class="t">{inline(p["title"])}</div><div class="x">{html.escape(p["description"])}</div></a></li>'
     tabs = '<nav class="ctab" aria-label="テーマ">' + ''.join(f'<a href="#{c[0]}">{c[1]}<small>{sum(1 for p in posts if p["category"]==c[0])}本</small></a>' for c in CATS) + '</nav>'
+    mine = [p for p in posts if p['category'] == ME[0]]
+    if mine:
+        tabs += f'<div class="me" id="{ME[0]}"><p class="mh">{ME[1]}</p><ul>' + ''.join(f'<li><a href="{p["slug"]}.html"><span>{ymd(p["d"])}</span>{inline(p["title"])}</a></li>' for p in mine) + '</ul></div>'
     secs = ''
     for c in CATS:
         ps = [p for p in posts if p['category'] == c[0]]
