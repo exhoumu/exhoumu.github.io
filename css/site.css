@@ -118,8 +118,6 @@ img{max-width:100%}
 .pc-only{display:none}
 .chg-row{grid-template-columns:1fr !important;gap:6px !important}
 .chg-ar{display:none}
-.str-pc{display:none !important}
-.str-sp{display:block !important}
 .chg-hd{display:none !important}
 .chg-b{font-size:15px !important}
 .chg-a{font-size:19px !important}
@@ -127,4 +125,3 @@ img{max-width:100%}
 .bubble span.serif{font-size:22px !important}
 .hero h1{font-size:22px !important;letter-spacing:0.02em !important}
 }
-.str-sp{display:none}
