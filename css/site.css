@@ -116,4 +116,12 @@ img{max-width:100%}
 .basis .lbl{margin-top:10px}
 .form-box iframe{height:1900px}
 .pc-only{display:none}
+.chg-row{grid-template-columns:1fr !important;gap:6px !important}
+.chg-ar{display:none}
+.chg-hd{display:none !important}
+.chg-b{font-size:15px !important}
+.chg-a{font-size:19px !important}
+.hero figure img{max-width:220px !important}
+.bubble span.serif{font-size:22px !important}
+.hero h1{font-size:22px !important;letter-spacing:0.02em !important}
 }

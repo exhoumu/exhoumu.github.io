@@ -150,7 +150,7 @@ def head(title, desc, url, depth='../'):
     <div class="wrap">
       <a class="logo" href="{depth}index.html"><small>社会保険労務士事務所</small><span>育守法務事務所</span></a>
       <nav class="nav" aria-label="メインメニュー">
-        <a href="{depth}service.html">サービス内容</a>
+        <a href="{depth}service.html">支援内容</a>
         <a href="{depth}blog/">ブログ</a>
         <a href="{depth}index.html#profile">代表紹介</a>
         <a href="{depth}ai.html">AIの使い方</a>
@@ -180,7 +180,7 @@ FOOT = '''    </div>
         </div>
         <nav aria-label="フッターメニュー">
           <a href="../index.html">トップ</a>
-          <a href="../service.html">サービス内容</a>
+          <a href="../service.html">支援内容</a>
           <a href="../price.html">顧問契約と料金</a>
           <a href="./">ブログ</a>
           <a href="../ai.html">AIの使い方</a>
