@@ -152,22 +152,20 @@ img{max-width:100%}
 .deep::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:220px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .deep > *{position:relative;z-index:1}
 
-/* ===== 2026-12-16 トップの動き（index.html の js/anim.js が .js-anim を付けたときだけ） ===== */
-/* ===== 動き（【案】v3：さらにゆっくり。表はもっとゆっくり） ===== */
-.js-anim .a-photo{opacity:0;transform:perspective(900px) translateX(120px) rotateY(-80deg)}
-.js-anim .a-photo.in{opacity:1;transform:none;transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .4s,opacity 2s ease .4s}
-.js-anim .a-bubble{opacity:0;transform:scale(.5) translateY(18px)}
-.js-anim .a-bubble.in{opacity:1;transform:none;transition:transform 1.9s cubic-bezier(.34,1.35,.5,1) 3s,opacity 1.4s ease 3s}
-.js-anim .a-li{opacity:0;transform:translateY(16px)}
-.js-anim .a-li.in{opacity:1;transform:none;transition:opacity 1.4s ease,transform 1.4s ease}
+/* ===== 2026-12-16 トップの動き（index.html の head で .js-anim を付けたときだけ。最初から隠しておき、js/anim.js が .in を付けて出す） ===== */
+.js-anim .hero figure img{opacity:0;transform:perspective(900px) translateX(120px) rotateY(-80deg)}
+.js-anim .hero figure img.in{opacity:1;transform:none;transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .4s,opacity 2s ease .4s}
+.js-anim .hero .bubble{opacity:0;transform:scale(.5) translateY(18px)}
+.js-anim .hero .bubble.in{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.34,1.35,.5,1) 1.7s,opacity 1.2s ease 1.7s}
+.js-anim .hero ul li{opacity:0;transform:translateY(16px)}
+.js-anim .hero ul li.in{opacity:1;transform:none;transition:opacity 1.4s ease,transform 1.4s ease}
 /* 表：悩み → 矢印 → 解決 の順に（ほかよりさらにゆっくり） */
-.js-anim .a-row .chg-b{opacity:0;transform:translateX(-24px)}
-.js-anim .a-row .chg-ar{display:inline-block;opacity:0;transform:translateX(-22px)}
-.js-anim .a-row .chg-a{opacity:0;transform:translateX(28px)}
-.js-anim .a-row.in .chg-b{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
-.js-anim .a-row.in .chg-ar{opacity:1;transform:none;transition:opacity 1.3s ease 1.7s,transform 1.3s ease 1.7s}
-.js-anim .a-row.in .chg-a{opacity:1;transform:none;transition:opacity 2s ease 2.8s,transform 2s ease 2.8s}
+.js-anim #change .chg-row:not(.chg-hd) .chg-b{opacity:0;transform:translateX(-24px)}
+.js-anim #change .chg-row:not(.chg-hd) .chg-ar{display:inline-block;opacity:0;transform:translateX(-22px)}
+.js-anim #change .chg-row:not(.chg-hd) .chg-a{opacity:0;transform:translateX(28px)}
+.js-anim #change .chg-row.in .chg-b{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
+.js-anim #change .chg-row.in .chg-ar{opacity:1;transform:none;transition:opacity 1.3s ease 1.7s,transform 1.3s ease 1.7s}
+.js-anim #change .chg-row.in .chg-a{opacity:1;transform:none;transition:opacity 2s ease 2.8s,transform 2s ease 2.8s}
 .js-anim .a-up{opacity:0;transform:translateY(24px)}
 .js-anim .a-up.in{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
-@media (prefers-reduced-motion: reduce){.js-anim .a-photo,.js-anim .a-bubble,.js-anim .a-li,.js-anim .a-up,.js-anim .a-row *{opacity:1 !important;transform:none !important;transition:none !important}}
-
+@media (prefers-reduced-motion: reduce){.js-anim .hero figure img,.js-anim .hero .bubble,.js-anim .hero ul li,.js-anim .a-up,.js-anim #change .chg-row *{opacity:1 !important;transform:none !important;transition:none !important}}
