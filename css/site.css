@@ -154,9 +154,9 @@ img{max-width:100%}
 
 /* ===== 2026-12-16 トップの動き（index.html の head で .js-anim を付けたときだけ。最初から隠しておき、js/anim.js が .in を付けて出す） ===== */
 .js-anim .hero figure img{opacity:0;transform:perspective(900px) translateX(120px) rotateY(-80deg)}
-.js-anim .hero figure img.in{opacity:1;transform:none;transition:transform 2.8s cubic-bezier(.2,.7,.2,1) .4s,opacity 2s ease .4s}
+.js-anim .hero figure img.in{opacity:1;transform:none;transition:transform 2.8s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
 .js-anim .hero .bubble{opacity:0;transform:scale(.5) translateY(18px)}
-.js-anim .hero .bubble.in{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.34,1.35,.5,1) 1.7s,opacity 1.2s ease 1.7s}
+.js-anim .hero .bubble.in{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.34,1.35,.5,1),opacity 1.2s ease}
 .js-anim .hero ul li{opacity:0;transform:translateY(16px)}
 .js-anim .hero ul li.in{opacity:1;transform:none;transition:opacity 1.4s ease,transform 1.4s ease}
 /* 表：悩み → 矢印 → 解決 の順に（ほかよりさらにゆっくり） */
