@@ -169,3 +169,6 @@ img{max-width:100%}
 .js-anim .a-up{opacity:0;transform:translateY(24px)}
 .js-anim .a-up.in{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
 @media (prefers-reduced-motion: reduce){.js-anim .hero figure img,.js-anim .hero .bubble,.js-anim .hero ul li,.js-anim .a-up,.js-anim #change .chg-row *{opacity:1 !important;transform:none !important;transition:none !important}}
+
+/* 2026-12-17 ロゴに読みがな（いくす）。少しだけ小さく */
+.logo span .logo-yomi{font-size:0.72em;letter-spacing:0.04em}
