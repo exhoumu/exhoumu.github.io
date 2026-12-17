@@ -174,7 +174,7 @@ img{max-width:100%}
 .logo span .logo-yomi{font-size:0.72em;letter-spacing:0.04em}
 
 /* 2026-12-17「熱量とフットワーク」に蛍光ペンを引くように線が入る（動きがないときは最初から引いた状態） */
-.mk{background:linear-gradient(transparent 60%,rgba(201,169,97,.38) 60%,rgba(201,169,97,.38) 92%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 2px}
+.mk{background:linear-gradient(transparent 55%,rgba(201,169,97,.6) 55%,rgba(201,169,97,.6) 94%,transparent 94%) no-repeat 0 0/100% 100%;padding:0 2px}
 .js-anim .mk{background-size:0% 100%}
 .js-anim .mk.in{background-size:100% 100%;transition:background-size 1.6s cubic-bezier(.6,0,.2,1) .4s}
 @media (prefers-reduced-motion: reduce){.js-anim .mk{background-size:100% 100% !important;transition:none !important}}
@@ -208,7 +208,7 @@ img{max-width:100%}
 @media (prefers-reduced-motion: reduce){.fx-up,.fx-fire,.fx-shine{animation:none !important}}
 
 /* 2026-12-17「私と組むと、変わること。」の大事な言葉に、解決の文が出たあと金の線を引く（動きがないときは最初から線あり） */
-.mk2{background:linear-gradient(transparent 62%,rgba(201,169,97,.36) 62%,rgba(201,169,97,.36) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+.mk2{background:linear-gradient(transparent 55%,rgba(201,169,97,.6) 55%,rgba(201,169,97,.6) 94%,transparent 94%) no-repeat 0 0/100% 100%}
 .js-anim #change .mk2{background-size:0% 100%}
-.js-anim #change .chg-row.in .mk2{background-size:100% 100%;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) 4.6s}
+.js-anim #change .chg-row.in .mk2{background-size:100% 100%;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) 3.6s}
 @media (prefers-reduced-motion: reduce){.js-anim #change .mk2{background-size:100% 100% !important;transition:none !important}}
