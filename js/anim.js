@@ -36,3 +36,19 @@
     els.forEach(function(e){io.observe(e)});
   })});
 })();
+
+// パソコン：吹き出しの頭を、一覧の頭より少し上（60px）にそろえる。一覧を読み終えても吹き出しと写真が画面に残るように
+(function(){
+  var g=document.querySelector('.hero-grid'), ul=document.querySelector('.hero ul'), fig=document.querySelector('.hero figure');
+  if(!g||!ul||!fig) return;
+  var fit=function(){
+    if(window.innerWidth<861){fig.style.marginTop='';return}
+    fig.style.marginTop='0px';
+    var d=ul.getBoundingClientRect().top-fig.getBoundingClientRect().top-60;
+    fig.style.marginTop=Math.max(0,Math.round(d))+'px';
+  };
+  fit();
+  window.addEventListener('load',fit);
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
