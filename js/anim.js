@@ -52,3 +52,11 @@
   window.addEventListener('resize',fit);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// 「熱量とフットワーク」：見えたら線を引く
+(function(){
+  var m=document.querySelector('.hero .mk'); if(!m) return;
+  if(!('IntersectionObserver' in window)){m.classList.add('in');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('in');io.disconnect()}})},{rootMargin:'0px 0px -20% 0px'});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){io.observe(m)})});
+})();
