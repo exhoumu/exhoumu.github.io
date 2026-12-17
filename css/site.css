@@ -172,3 +172,8 @@ img{max-width:100%}
 
 /* 2026-12-17 ロゴに読みがな（いくす）。少しだけ小さく */
 .logo span .logo-yomi{font-size:0.72em;letter-spacing:0.04em}
+/* 2026-12-17 パソコン：写真と吹き出しを下げる（一覧を読み終えたときに吹き出しが画面に残るように） */
+@media (min-width:861px){
+.hero-grid{align-items:start !important}
+.hero figure{margin-top:150px !important}
+}
