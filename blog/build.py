@@ -150,6 +150,7 @@ def head(title, desc, url, depth='../'):
     <div class="wrap">
       <a class="logo" href="{depth}index.html"><small>社会保険労務士事務所</small><span>育守<span class="logo-yomi">（いくす）</span>法務事務所</span></a>
       <nav class="nav" aria-label="メインメニュー">
+        <a href="{depth}index.html">トップ</a>
         <a href="{depth}service.html">支援内容</a>
         <a href="{depth}blog/">ブログ</a>
         <a href="{depth}ai.html">AIの使い方</a>
