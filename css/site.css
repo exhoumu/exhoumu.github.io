@@ -206,3 +206,9 @@ img{max-width:100%}
 .fx-shine{position:relative;background:linear-gradient(100deg,#0D1B42 0%,#0D1B42 40%,#E9C97A 50%,#0D1B42 60%,#0D1B42 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 3.6s ease-in-out infinite;border-bottom:2px solid #C9A961;padding-bottom:1px}
 @keyframes fxShine{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
 @media (prefers-reduced-motion: reduce){.fx-up,.fx-fire,.fx-shine{animation:none !important}}
+
+/* 2026-12-17「私と組むと、変わること。」の大事な言葉に、解決の文が出たあと金の線を引く（動きがないときは最初から線あり） */
+.mk2{background:linear-gradient(transparent 62%,rgba(201,169,97,.36) 62%,rgba(201,169,97,.36) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+.js-anim #change .mk2{background-size:0% 100%}
+.js-anim #change .chg-row.in .mk2{background-size:100% 100%;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) 4.6s}
+@media (prefers-reduced-motion: reduce){.js-anim #change .mk2{background-size:100% 100% !important;transition:none !important}}
