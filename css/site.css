@@ -172,13 +172,11 @@ img{max-width:100%}
 
 /* 2026-12-17 ロゴに読みがな（いくす）。少しだけ小さく */
 .logo span .logo-yomi{font-size:0.72em;letter-spacing:0.04em}
-/* 2026-12-17 パソコン：右の列を上そろえに。下げる量は js/anim.js が一覧の位置に合わせて決める（吹き出しが一覧の少し上に来るように） */
-@media (min-width:861px){
-.hero-grid{align-items:start !important}
-}
 
 /* 2026-12-17「熱量とフットワーク」に蛍光ペンを引くように線が入る（動きがないときは最初から引いた状態） */
 .mk{background:linear-gradient(transparent 60%,rgba(201,169,97,.38) 60%,rgba(201,169,97,.38) 92%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 2px}
 .js-anim .mk{background-size:0% 100%}
 .js-anim .mk.in{background-size:100% 100%;transition:background-size 1.6s cubic-bezier(.6,0,.2,1) .4s}
 @media (prefers-reduced-motion: reduce){.js-anim .mk{background-size:100% 100% !important;transition:none !important}}
+/* 2026-12-17 写真のうしろの墨のにじみ：1列になって横幅が広がったので大きさを抑える */
+.hero figure::before{width:min(150%,560px) !important}
