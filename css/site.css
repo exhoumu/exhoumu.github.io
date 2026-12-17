@@ -180,3 +180,29 @@ img{max-width:100%}
 @media (prefers-reduced-motion: reduce){.js-anim .mk{background-size:100% 100% !important;transition:none !important}}
 /* 2026-12-17 写真のうしろの墨のにじみ：1列になって横幅が広がったので大きさを抑える */
 .hero figure::before{width:min(150%,560px) !important}
+
+/* ===== 2026-12-17 見出し：段をずらす＋言葉ごとの動き ===== */
+.hl{width:fit-content;max-width:100%}
+.hl .hl-l{display:block;white-space:nowrap}
+.hl .hl-2{padding-left:3.2em}
+.hl .hl-3{padding-left:0}
+.hl .hl-4{padding-left:5em}
+.hl .sp-br{display:none}
+@media (max-width:860px){
+  .hl .hl-l{white-space:normal}
+  .hl .hl-1{white-space:normal}
+  .hl .hl-2{padding-left:1em}
+  .hl .hl-4{padding-left:1.4em}
+  .hl .sp-br{display:inline}
+}
+/* UP：ゆっくり点滅（明るさが少し変わる） */
+.fx-up{color:#8B6B2E;animation:fxUp 2.6s ease-in-out infinite}
+@keyframes fxUp{0%,100%{opacity:1;text-shadow:0 0 0 rgba(201,169,97,0)}50%{opacity:.45;text-shadow:0 0 14px rgba(201,169,97,.6)}}
+/* 積極的に：燃えるように色がゆらぐ */
+.fx-fire{background:linear-gradient(0deg,#9E2A14 0%,#C9481E 30%,#E0782C 55%,#E9B04A 80%,#9E2A14 100%);background-size:100% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxFire 2.2s linear infinite, fxFlick 1.7s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(224,120,44,.28))}
+@keyframes fxFire{0%{background-position:0 0}100%{background-position:0 -300%}}
+@keyframes fxFlick{0%,100%{filter:drop-shadow(0 0 5px rgba(224,120,44,.25))}40%{filter:drop-shadow(0 -2px 9px rgba(233,120,40,.45))}70%{filter:drop-shadow(0 0 4px rgba(224,120,44,.2))}}
+/* 月数万円：光が横に走る */
+.fx-shine{position:relative;background:linear-gradient(100deg,#0D1B42 0%,#0D1B42 40%,#E9C97A 50%,#0D1B42 60%,#0D1B42 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 3.6s ease-in-out infinite;border-bottom:2px solid #C9A961;padding-bottom:1px}
+@keyframes fxShine{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+@media (prefers-reduced-motion: reduce){.fx-up,.fx-fire,.fx-shine{animation:none !important}}
