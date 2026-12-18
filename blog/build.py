@@ -94,6 +94,11 @@ def head(title, desc, url, depth='../'):
 .art ul{{margin:0 0 1.5em;padding-left:1.3em}}
 .art li{{margin:.3em 0}}
 .art a{{color:#0D1B42}}
+.rcost{{display:flex;flex-direction:column;gap:4px;margin:48px 0 0;padding:20px 24px;border:1.5px solid #C9A961;background:#FDFBF6;text-decoration:none;color:#0D1B42}}
+.rcost .rq{{font-family:'Noto Serif JP',serif;font-weight:600;font-size:19px}}
+.rcost .rl{{font-size:14.5px;color:#7A6230;text-decoration:underline;text-underline-offset:4px}}
+.rcost:hover{{background:#F6F2E7}}
+.rcost+.cta{{margin-top:20px}}
 .cta{{margin:56px 0 0;background:#0D1B42;color:#F7F4EA;padding:30px 32px}}
 .cta p{{margin:0 0 16px;line-height:1.9}}
 .cta a.b{{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;background:#F7F4EA;color:#0D1B42;text-decoration:none;font-weight:500;letter-spacing:.06em}}
@@ -151,7 +156,6 @@ def head(title, desc, url, depth='../'):
       <a class="logo" href="{depth}index.html"><small>社会保険労務士事務所</small><span>育守<span class="logo-yomi">（いくす）</span>法務事務所</span></a>
       <nav class="nav" aria-label="メインメニュー">
         <a href="{depth}index.html">トップ</a>
-        <a href="{depth}service.html">支援内容</a>
         <a href="{depth}blog/">ブログ</a>
         <a href="{depth}ai.html">AIの使い方</a>
         <a class="btn" href="{depth}index.html#contact">お問い合わせ</a>
@@ -206,6 +210,7 @@ def cta(kind, d):
         return f'<div class="cta"><p>事務所案内と「顧問契約で変わること」をまとめた資料を、PDFでお送りします。</p><a class="b" href="{SHIRYO}">資料請求（PDF）</a>{pre}</div>'
     return f'<div class="cta"><p>人事や労務のことで気になることがあれば、お気軽にご相談ください。</p><a class="b" href="../index.html#contact">ご相談・お問い合わせ</a>{pre}</div>'
 
+RISHOKU = '<a class="rcost" href="../rishoku-cost.html"><span class="rq">社員が1人辞めると、いくらかかる？</span><span class="rl">離職コストを計算してみる →</span></a>\n      '
 BY = '<div class="by"><img src="../img/inaishi.jpg" alt="稲石 楓季"><p><strong>稲石 楓季</strong>（いないし ふうき）<br>社会保険労務士。育守法務事務所 代表。大手社会保険労務士法人で3年間、実務を経験。</p></div>'
 
 # ブログ内検索（blog/index.html に入れる。blog/search.json を読む）
@@ -252,7 +257,8 @@ def main():
         if rel:
             relh = f'<div class="rel"><p class="rh">「{c[1]}」のほかの記事</p><ul class="bll">' + ''.join(f'<li><a href="{q["slug"]}.html"><div class="d">{ymd(q["d"])}</div><div class="t">{inline(q["title"])}</div></a></li>' for q in rel) + f'</ul><p class="back" style="margin-top:16px"><a href="./#{c[0]}">「{c[1]}」の記事をすべて見る →</a></p></div>'
         h += f'      <p class="eb"><a class="cat" href="./#{c[0]}">{c[1] if c is ME else c[1] + 'の記事'}</a></p>\n      <h1>{inline(p["title"])}</h1>\n      <p class="date">{ymd(p["d"])}</p>\n'
-        h += f'      <div class="art">\n{md(p["body"])}\n      </div>\n      {cta(p.get("cta","contact"), p["d"])}\n      {BY}\n      {relh}\n      <p class="back"><a href="./">← ブログの一覧へ</a></p>\n' + FOOT
+        rc = RISHOKU if p['category'] == 'teichaku' else ''
+        h += f'      <div class="art">\n{md(p["body"])}\n      </div>\n      {rc}{cta(p.get("cta","contact"), p["d"])}\n      {BY}\n      {relh}\n      <p class="back"><a href="./">← ブログの一覧へ</a></p>\n' + FOOT
         open(os.path.join(B, p['slug'] + '.html'), 'w', encoding='utf-8').write(h)
     def li(p): return f'<li><a href="{p["slug"]}.html"><div class="d">{ymd(p["d"])}</div><div class="t">{inline(p["title"])}</div><div class="x">{html.escape(p["description"])}</div></a></li>'
     tabs = '<nav class="ctab" aria-label="テーマ">' + ''.join(f'<a href="#{c[0]}">{c[1]}<small>{sum(1 for p in posts if p["category"]==c[0])}本</small></a>' for c in CATS) + '</nav>'
