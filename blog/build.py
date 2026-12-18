@@ -207,7 +207,7 @@ def cta(kind, d):
     if kind == 'check':
         return f'<div class="cta"><p>会社の労務管理の状況と、使えるかもしれない助成金の目安が、30秒で分かります。会社名や連絡先の入力はいりません。</p><a class="b" href="../check.html">30秒チェックを始める</a>{pre}</div>'
     if kind == 'shiryo':
-        return f'<div class="cta"><p>事務所案内と「顧問契約で変わること」をまとめた資料を、PDFでお送りします。</p><a class="b" href="{SHIRYO}">資料請求（PDF）</a>{pre}</div>'
+        return f'<div class="cta"><p>事務所案内（料金のご案内つき）を、PDFでお送りします。</p><a class="b" href="{SHIRYO}">資料請求（PDF）</a>{pre}</div>'
     return f'<div class="cta"><p>人事や労務のことで気になることがあれば、お気軽にご相談ください。</p><a class="b" href="../index.html#contact">ご相談・お問い合わせ</a>{pre}</div>'
 
 RISHOKU = '<a class="rcost" href="../rishoku-cost.html"><span class="rq">社員が1人辞めると、いくらかかる？</span><span class="rl">離職コストを計算してみる →</span></a>\n      '
