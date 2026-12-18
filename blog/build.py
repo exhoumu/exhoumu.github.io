@@ -63,7 +63,25 @@ def parse(path):
     meta['d'] = datetime.date.fromisoformat(meta['date'])
     return meta
 
-def head(title, desc, url, depth='../'):
+def article_ld(p, url):
+    """AIや検索エンジン向けの名札（構造化データ）。誰が書いた記事かを伝える"""
+    import json as _j
+    org = {'@type': 'Organization', 'name': '育守法務事務所', 'url': f'{SITE}/'}
+    d = {
+        '@context': 'https://schema.org', '@type': 'BlogPosting',
+        'headline': p['title'], 'description': p['description'],
+        'datePublished': p['date'], 'dateModified': p['date'],
+        'inLanguage': 'ja', 'mainEntityOfPage': url, 'url': url,
+        'image': f'{SITE}/img/ogp.jpg',
+        'author': {'@type': 'Person', 'name': '稲石 楓季', 'jobTitle': '社会保険労務士',
+                   'url': f'{SITE}/', 'image': f'{SITE}/img/inaishi.jpg', 'worksFor': org},
+        'publisher': org,
+    }
+    if p.get('category') in CATN:
+        d['articleSection'] = CATN[p['category']][1]
+    return '<script type="application/ld+json">' + _j.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
+def head(title, desc, url, depth='../', ld=''):
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -77,7 +95,7 @@ def head(title, desc, url, depth='../'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/img/ogp.jpg">
 <link rel="canonical" href="{url}">
-<link rel="icon" type="image/png" href="{depth}img/favicon.png">
+{ld}<link rel="icon" type="image/png" href="{depth}img/favicon.png">
 <link rel="apple-touch-icon" href="{depth}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,7 +268,7 @@ def main():
             raise SystemExit(f"category がない／違う: {p['slug']}（saiyo / teichaku / seisansei / daihyo）")
     for p in posts:
         url = f"{SITE}/blog/{p['slug']}.html"
-        h = head(f"{p['title']}｜育守法務事務所", p['description'], url)
+        h = head(f"{p['title']}｜育守法務事務所", p['description'], url, ld=article_ld(p, url))
         c = CATN[p['category']]
         rel = [q for q in posts if q['category'] == p['category'] and q is not p][:5]
         relh = ''
