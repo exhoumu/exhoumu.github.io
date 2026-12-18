@@ -28,7 +28,6 @@
   q('#change .chg-row:not(.chg-hd)').forEach(function(r){els.push(r)});
   q('main > section:not(.hero) h2').forEach(function(h){h.classList.add('a-up');els.push(h)});
   var spRows=q('.sp-row'); var spLoop=document.querySelector('.sp-loop'); var spMk=document.querySelector('.sp-end .mk3');
-  if(spMk) els.push(spMk);
   q('.fit-box').forEach(function(box){
     Array.prototype.slice.call(box.querySelectorAll('.fit-l li')).forEach(function(li,i){li.style.transitionDelay=(0.2+i*0.22)+'s';els.push(li)});
   });
@@ -44,7 +43,9 @@
     if(spLoop){var lr=spLoop.getBoundingClientRect(); loopOn=lr.top+lr.height/2<line;
       // ↻は、↻の行が線を越えてから画面の35%ぶんスクロールする間に1回転
       var prog=Math.max(0,Math.min(1,(line-(lr.top+lr.height/2))/(window.innerHeight*0.35))); rot=prog*360;
-      var ring=spLoop.querySelector('.sp-ring'); if(ring) ring.style.transform='rotate('+rot+'deg)';}
+      var ring=spLoop.querySelector('.sp-ring'); if(ring) ring.style.transform='rotate('+rot+'deg)';
+      // ↻が1回転し終わってから、「辞めると言われる前に動きます。」の線を引く
+      if(spMk&&prog>=1) spMk.classList.add('in');}
     var key=cur+(loopOn?100:0); if(key===spIdx) return; spIdx=key;
     spRows.forEach(function(r,i){
       r.classList.toggle('in',i<=cur);
@@ -59,7 +60,7 @@
       var m=e.querySelector('.mk4'); if(m){m.style.transitionDelay=(parseFloat(e.style.transitionDelay||0)+1.0)+'s';m.classList.add('in')}
     }
   };
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(show);spRows.forEach(function(r){r.classList.add('in','done')});if(spLoop)spLoop.classList.add('in');return}
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(show);spRows.forEach(function(r){r.classList.add('in','done')});if(spLoop)spLoop.classList.add('in');if(spMk)spMk.classList.add('in');return}
   var spTick=false; window.addEventListener('scroll',function(){if(spTick)return;spTick=true;requestAnimationFrame(function(){spTick=false;spUpdate()})},{passive:true});
   window.addEventListener('resize',spUpdate); spUpdate();
   requestAnimationFrame(function(){requestAnimationFrame(function(){

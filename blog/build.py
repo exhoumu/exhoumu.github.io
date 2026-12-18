@@ -82,7 +82,7 @@ def head(title, desc, url, depth='../'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="{depth}css/site.css?v=20261218j">
+<link rel="stylesheet" href="{depth}css/site.css?v=20261218k">
 <style>
 .bl{{padding:64px 0 88px}}
 .bl .eb{{margin:0;font-size:12px;letter-spacing:.2em;color:#7A6230}}
