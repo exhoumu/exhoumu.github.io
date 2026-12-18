@@ -1,46 +1,57 @@
-// トップの動き（2026-12-16）。index.html だけで読み込む。隠すのは css/site.css（.js-anim）で最初から。
-// 順番：7つの一覧が出きる → 顔写真がくるっと → 写真がほぼ正面で「それが、私です！」
+// トップの動き（2026-12-18 作り直し）。index.html だけで読み込む。隠すのは css/site.css（.js-anim）で最初から。
+// 冒頭の順番：悩みが1つずつ浮かぶ → 「退職手続きをしたくない社労士に、ご相談ください。」 → 線が引かれる → 「辞めてからでは、遅い。」の話
 (function(){
   var q=function(sel){return Array.prototype.slice.call(document.querySelectorAll(sel))};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- 冒頭（読み込んだらすぐ、時間差で） ----
+  var pains=q('.hero .pains li');
+  var P_START=0.5, P_STEP=0.6;
+  pains.forEach(function(li,i){li.style.transitionDelay=(P_START+i*P_STEP)+'s'});
+  var tH1=P_START+pains.length*P_STEP+0.3;
+  var h1=document.querySelector('.hero .hn');
+  var mk=h1?h1.querySelector('.mk'):null;
+  var story=document.querySelector('.hero .hstory');
+  var mk3=story?story.querySelector('.mk3'):null;
+  if(h1) h1.style.transitionDelay=tH1+'s';
+  if(mk) mk.style.transitionDelay=(tH1+1.2)+'s';
+  if(story) story.style.transitionDelay=(tH1+1.6)+'s';
+  if(mk3) mk3.style.transitionDelay=(tH1+2.8)+'s';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    pains.forEach(function(li){li.classList.add('in')});
+    [h1,mk,story,mk3].forEach(function(e){if(e)e.classList.add('in')});
+  })});
+
+  // ---- 下の節（見えたら出す） ----
   var els=[];
-  var lis=q('.hero ul li');
-  var LI_START=0.9, LI_STEP=0.32, LI_DUR=1.4;
-  lis.forEach(function(li,i){li.style.transitionDelay=(LI_START+i*LI_STEP)+'s';els.push(li)});
-  var listEnd=null; // 一覧が出きる時刻（ミリ秒）
-  var img=document.querySelector('.hero figure img');
-  var b=document.querySelector('.hero .bubble');
-  if(img) els.push(img);
   q('#change .chg-row:not(.chg-hd)').forEach(function(r){els.push(r)});
-  q('main > section:not(.hero):not(#change) h2').forEach(function(h){h.classList.add('a-up');els.push(h)});
-  var showPhoto=function(){
-    if(!img||img.classList.contains('in')) return;
-    var wait=0;
-    if(lis.length){
-      if(listEnd===null) listEnd=performance.now()+(LI_START+(lis.length-1)*LI_STEP+LI_DUR)*1000;
-      wait=Math.max(0,(listEnd-performance.now())/1000);
-    }
-    img.style.transitionDelay=wait+'s';
-    img.classList.add('in');
-    if(b){b.style.transitionDelay=(wait+2.2)+'s';b.classList.add('in')}
+  q('main > section:not(.hero) h2').forEach(function(h){h.classList.add('a-up');els.push(h)});
+  var spRows=q('.sp-row'); var spLoop=document.querySelector('.sp-loop'); var spMk=document.querySelector('.sp-end .mk3');
+  if(spRows.length) els.push(spRows[0]);
+  if(spMk) els.push(spMk);
+  q('.fit-box').forEach(function(box){
+    Array.prototype.slice.call(box.querySelectorAll('.fit-l li')).forEach(function(li,i){li.style.transitionDelay=(0.2+i*0.22)+'s';els.push(li)});
+  });
+  var img=document.querySelector('.pf figure img'); if(img) els.push(img);
+  var pmk=document.querySelector('.pf .mk'); if(pmk) els.push(pmk);
+  // 輪：1つ目が見えたら、1→2→3→4の順に出て光り、最後に↻が回る
+  var runSpiral=function(){
+    spRows.forEach(function(r,i){
+      setTimeout(function(){r.classList.add('in')},i*900);
+      setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit')});r.classList.add('lit')},i*900+500);
+    });
+    setTimeout(function(){if(spLoop)spLoop.classList.add('in')},spRows.length*900+300);
   };
   var show=function(e){
-    if(e===img){showPhoto();return}
+    if(e===spRows[0]){runSpiral();return}
     e.classList.add('in');
-    if(lis.length&&e===lis[0]&&listEnd===null) listEnd=performance.now()+(LI_START+(lis.length-1)*LI_STEP+LI_DUR)*1000;
+    if(e.classList.contains('mae-card')){
+      var m=e.querySelector('.mk4'); if(m){m.style.transitionDelay=(parseFloat(e.style.transitionDelay||0)+1.0)+'s';m.classList.add('in')}
+    }
   };
-  if(!('IntersectionObserver' in window)){els.forEach(show);if(b)b.classList.add('in');return}
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(show);return}
   requestAnimationFrame(function(){requestAnimationFrame(function(){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -22% 0px'});
-    // 一覧を先に見張る（写真より先に出す順番を決めるため）
-    els.sort(function(a,c){return (lis.indexOf(c)>=0)-(lis.indexOf(a)>=0)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -18% 0px'});
     els.forEach(function(e){io.observe(e)});
   })});
-})();
-
-// 「熱量とフットワーク」：見えたら線を引く
-(function(){
-  var m=document.querySelector('.hero .mk'); if(!m) return;
-  if(!('IntersectionObserver' in window)){m.classList.add('in');return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('in');io.disconnect()}})},{rootMargin:'0px 0px -20% 0px'});
-  requestAnimationFrame(function(){requestAnimationFrame(function(){io.observe(m)})});
 })();

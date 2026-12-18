@@ -229,3 +229,95 @@ img{max-width:100%}
   .hero-tag .ht-br{display:inline}
   .hero-tag .ht-sp{display:none}
 }
+/* なぜ29人・採用と定着（2026-12-18） */
+.sp-br2{display:none}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr !important;gap:24px !important}.sp-br2{display:inline}}
+
+/* ===== 2026-12-18 トップ作り直し（悩みから始まる形） ===== */
+.pf figure img{max-width:220px !important}
+.pf figure{position:relative;isolation:isolate}
+.pf figure img{box-shadow:0 20px 40px -18px rgba(13,27,66,.35)}
+.pf figure::before{content:"";position:absolute;left:50%;top:52%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><filter id='w' x='-20%' y='-20%' width='140%' height='140%'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='90'/><feGaussianBlur stdDeviation='18'/></filter><circle cx='300' cy='300' r='200' fill='%230D1B42' filter='url(%23w)'/></svg>") center/contain no-repeat;opacity:.09;pointer-events:none;z-index:-1}
+.pf figure::before{width:min(150%,560px) !important}
+.pf figure img{max-width:300px !important}
+/* 悩み3つ */
+.pains li{position:relative;font-family:'Noto Serif JP',serif;font-size:23px;font-weight:600;line-height:1.6;letter-spacing:.04em;color:#4a5670;padding:6px 0 6px 34px}
+.pains .pq{position:absolute;left:0;top:-2px;font-size:44px;line-height:1;color:#C9A961;font-family:'Noto Serif JP',serif}
+/* 名乗り */
+.hn .hn-sub{font-size:.6em;color:#355269;letter-spacing:.08em}
+.hn .sp-br{display:none}
+.mk3,.mk4{background:linear-gradient(transparent 58%,rgba(201,169,97,.5) 58%,rgba(201,169,97,.5) 94%,transparent 94%) no-repeat 0 0/100% 100%}
+/* 前に動く3つ */
+.mae-card{border-top:2px solid #0D1B42;padding-top:18px}
+.mae-n{margin:0;font-family:'Noto Serif JP',serif;font-size:40px;font-weight:600;line-height:1;color:#C9A961;letter-spacing:.04em}
+.mae-h{margin:12px 0 12px;font-size:21px;font-weight:600;line-height:1.6;color:#0D1B42}
+.mae-t{margin:0;font-size:15.5px;line-height:1.95;color:#26384F}
+/* 合う・合わない */
+.fit-box{padding:26px 28px;border-radius:2px}
+.fit-ok{background:#FDFBF6;border:1.5px solid #0D1B42;box-shadow:0 18px 40px -24px rgba(13,27,66,.3)}
+.fit-ng{background:transparent;border:1.5px dashed #B9AE92}
+.fit-h{margin:0 0 14px;font-family:'Noto Serif JP',serif;font-size:20px;font-weight:600;letter-spacing:.06em;color:#0D1B42;display:flex;align-items:center;gap:10px}
+.fit-ng .fit-h{color:#4a5670}
+.fit-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:16px}
+.fit-ok .fit-ic{background:#0D1B42;color:#F7F4EA}
+.fit-ng .fit-ic{border:1.5px solid #8B8470;color:#6b6553}
+.fit-l{list-style:none;margin:0;padding:0}
+.fit-l li{position:relative;padding:10px 0 10px 26px;border-top:1px solid #E4DDCB;font-size:16px;line-height:1.75}
+.fit-ok .fit-l li::before{content:"";position:absolute;left:4px;top:19px;width:11px;height:6px;border-left:2px solid #C9A961;border-bottom:2px solid #C9A961;transform:rotate(-45deg)}
+.fit-ng .fit-l li{color:#5a6273}
+.fit-ng .fit-l li::before{content:"";position:absolute;left:6px;top:21px;width:8px;height:1.5px;background:#9a9280}
+@media (min-width:861px){.hn .pc-br{display:inline}}
+@media (max-width:860px){
+  .pains li{font-size:16.5px;padding-left:26px}
+  .pains .pq{font-size:36px}
+  .hero h1.hn{font-size:25px !important;letter-spacing:.02em !important}
+  .hn .sp-br{display:inline}
+  .hn .pc-br{display:none}
+  .mae-grid,.fit-grid{grid-template-columns:1fr !important;gap:22px !important}
+  .mae-h{font-size:19px}
+  .fit-box{padding:22px 20px}
+  .pf figure img{max-width:240px !important}
+}
+/* 動き：悩みが順に浮かぶ → 名乗り → 話。カードと一覧は見えたら順に */
+.js-anim .pains li,.js-anim .hero .hn,.js-anim .hero .hstory,.js-anim .mae-card,.js-anim .fit-l li{opacity:0;transform:translateY(16px)}
+.js-anim .fit-ok .fit-l li{transform:translateX(-18px)}
+.js-anim .pains li.in,.js-anim .hero .hn.in,.js-anim .hero .hstory.in,.js-anim .mae-card.in,.js-anim .fit-l li.in{opacity:1;transform:none;transition:opacity 1.3s ease,transform 1.3s ease}
+.js-anim .pf figure img{opacity:0;transform:perspective(900px) translateX(120px) rotateY(-80deg)}
+.js-anim .pf figure img.in{opacity:1;transform:none;transition:transform 2.8s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
+.js-anim .mk3,.js-anim .mk4{background-size:0% 100%}
+.js-anim .mk3.in,.js-anim .mk4.in{background-size:100% 100%;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) .3s}
+@media (prefers-reduced-motion: reduce){.js-anim .pains li,.js-anim .hero .hn,.js-anim .hero .hstory,.js-anim .mae-card,.js-anim .fit-l li,.js-anim .pf figure img{opacity:1 !important;transform:none !important;transition:none !important}.js-anim .mk3,.js-anim .mk4{background-size:100% 100% !important;transition:none !important}}
+.ik{overflow-x:clip}
+
+/* ===== 2026-12-18 正のスパイラル ===== */
+#spiral{background:linear-gradient(180deg,#F2EDE0 0%,#EEE8D9 100%) !important}
+.sp-row{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr);gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #D9D2BF}
+.sp-stage{display:flex;gap:16px;align-items:center;background:#FDFBF6;border:1.5px solid #D9D2BF;border-left:5px solid #D9D2BF;padding:16px 18px;transition:border-color 1s ease,box-shadow 1s ease}
+.sp-n{flex:none;font-family:'Noto Serif JP',serif;font-size:34px;font-weight:600;line-height:1;color:#C9A961;width:30px;text-align:center}
+.sp-t{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:#0D1B42}
+.sp-s{margin:2px 0 0;font-size:14px;color:#4a5670}
+.sp-ar{color:#7A6230;font-size:22px;text-align:center}
+.sp-hh{margin:0 0 4px;font-size:12px;letter-spacing:.16em;color:#7A6230}
+.sp-help ul{list-style:none;margin:0;padding:0}
+.sp-help li{position:relative;padding:4px 0 4px 20px;font-size:16px;line-height:1.7;color:#0D1B42}
+.sp-help li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;background:#C9A961}
+.sp-loop{margin:22px 0 0;display:flex;align-items:center;gap:12px;font-family:'Noto Serif JP',serif;font-size:18px;font-weight:600;color:#0D1B42}
+.sp-ring{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#0D1B42;color:#F7F4EA;font-size:24px}
+.sp-end{margin-top:40px;padding:26px 28px;background:#FDFBF6;border-top:3px solid #0D1B42;box-shadow:0 18px 40px -24px rgba(13,27,66,.3)}
+.sp-row.lit .sp-stage{border-color:#C9A961;border-left-color:#0D1B42;box-shadow:0 14px 30px -20px rgba(13,27,66,.35)}
+@media (max-width:860px){
+  .sp-row{grid-template-columns:1fr;gap:10px}
+  .sp-ar{display:none}
+  .sp-t{font-size:18px}
+  .sp-help{padding-left:6px}
+  .sp-loop{font-size:16px}
+  .sp-end{padding:22px 20px}
+  .sp-end .serif{font-size:17px !important}
+}
+.js-anim .sp-row{opacity:0;transform:translateY(18px)}
+.js-anim .sp-row.in{opacity:1;transform:none;transition:opacity 1.2s ease,transform 1.2s ease}
+.js-anim .sp-loop{opacity:0}
+.js-anim .sp-loop.in{opacity:1;transition:opacity 1.2s ease}
+.sp-loop.in .sp-ring{animation:spSpin 1.6s cubic-bezier(.3,0,.2,1) .3s 1}
+@keyframes spSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.js-anim .sp-row,.js-anim .sp-loop{opacity:1 !important;transform:none !important;transition:none !important}.sp-loop.in .sp-ring{animation:none}}
