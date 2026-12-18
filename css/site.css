@@ -225,7 +225,7 @@ img{max-width:100%}
 /* トップの名乗り（2026-12-18） */
 .hero-tag .ht-br{display:none}
 @media (max-width:860px){
-  .hero-tag{font-size:16px !important}
+  .hero-tag{font-size:14.5px !important;gap:10px !important}
   .hero-tag .ht-br{display:inline}
   .hero-tag .ht-sp{display:none}
 }
