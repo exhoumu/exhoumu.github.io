@@ -82,7 +82,7 @@ def head(title, desc, url, depth='../'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="{depth}css/site.css?v=20261218k">
+<link rel="stylesheet" href="{depth}css/site.css?v=20261219a">
 <style>
 .bl{{padding:64px 0 88px}}
 .bl .eb{{margin:0;font-size:12px;letter-spacing:.2em;color:#7A6230}}
@@ -155,9 +155,10 @@ def head(title, desc, url, depth='../'):
     <div class="wrap">
       <a class="logo" href="{depth}index.html"><small>社会保険労務士事務所</small><span>育守<span class="logo-yomi">（いくす）</span>法務事務所</span></a>
       <nav class="nav" aria-label="メインメニュー">
-        <a href="{depth}index.html">トップ</a>
-        <a href="{depth}blog/">ブログ</a>
-        <a href="{depth}ai.html">AIの使い方</a>
+        <a class="tab" href="{depth}index.html">トップ</a>
+        <a class="tab" href="{depth}rinen.html">経営理念</a>
+        <a class="tab on" aria-current="page" href="{depth}blog/">ブログ</a>
+        <a class="tab" href="{depth}ai.html">AIについて</a>
         <a class="btn" href="{depth}index.html#contact">お問い合わせ</a>
       </nav>
     </div>
@@ -184,8 +185,9 @@ FOOT = '''    </div>
         </div>
         <nav aria-label="フッターメニュー">
           <a href="../index.html">トップ</a>
+          <a href="../rinen.html">経営理念</a>
           <a href="./">ブログ</a>
-          <a href="../ai.html">AIの使い方</a>
+          <a href="../ai.html">AIについて</a>
           <a href="../policy.html">プライバシーポリシー</a>
           <a href="../index.html#contact">お問い合わせ</a>
         </nav>

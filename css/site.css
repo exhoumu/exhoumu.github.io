@@ -360,3 +360,10 @@ img{max-width:100%}
 .sumi.in{animation:sumiHit .35s ease-out .8s 1}
 @keyframes sumiHit{0%{transform:none}40%{transform:scale(1.04) rotate(-.6deg)}100%{transform:none}}
 @media (prefers-reduced-motion: reduce){.js-anim .sumi::before{clip-path:none !important}.js-anim .sumi .sumi-t{color:#F7F4EA !important}.sumi.in{animation:none}}
+
+/* 2026-12-19 上のメニュー：1つずつ枠で囲み、うすいグラデーション。今いるページは紺 */
+.nav{gap:10px}
+.nav a.tab{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #C9B78A;border-radius:3px;background:linear-gradient(180deg,#FFFFFF 0%,#EFE8D6 100%);color:#0D1B42;font-weight:500;box-shadow:0 3px 8px -5px rgba(13,27,66,.35);transition:background .25s,color .25s,border-color .25s,transform .2s}
+.nav a.tab:hover{background:linear-gradient(180deg,#243766 0%,#0D1B42 100%);color:#F7F4EA;border-color:#0D1B42;transform:translateY(-1px)}
+.nav a.tab.on{background:linear-gradient(180deg,#243766 0%,#0D1B42 100%);color:#F7F4EA;border-color:#0D1B42}
+@media (max-width:860px){.nav{gap:8px}.nav a.tab{min-height:34px;padding:0 11px;font-size:13px}}
