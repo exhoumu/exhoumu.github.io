@@ -14,13 +14,13 @@
   var story=document.querySelector('.hero .hstory');
   var mk3=story?story.querySelector('.mk3'):null;
   if(h1) h1.style.transitionDelay=tH1+'s';
-  if(mk) mk.style.transitionDelay=(tH1+1.2)+'s';
+  if(mk){ if(mk.classList.contains('sumi')){ setTimeout(function(){mk.classList.add('in')},(tH1+1.3)*1000); } else mk.style.transitionDelay=(tH1+1.2)+'s'; }
   if(story) story.style.transitionDelay=(tH1+1.6)+'s';
   if(mk3) mk3.style.transitionDelay=(tH1+2.8)+'s';
   var toc=document.querySelector('.hero .toc'); if(toc) toc.style.transitionDelay=(tH1+2.6)+'s';
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     pains.forEach(function(li){li.classList.add('in')});
-    [h1,mk,story,mk3,toc].forEach(function(e){if(e)e.classList.add('in')});
+    [h1,story,mk3,toc].forEach(function(e){if(e)e.classList.add('in')}); if(mk&&!mk.classList.contains('sumi'))mk.classList.add('in');
   })});
 
   // ---- 下の節（見えたら出す） ----
