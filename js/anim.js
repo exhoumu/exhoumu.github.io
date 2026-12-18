@@ -17,9 +17,10 @@
   if(mk) mk.style.transitionDelay=(tH1+1.2)+'s';
   if(story) story.style.transitionDelay=(tH1+1.6)+'s';
   if(mk3) mk3.style.transitionDelay=(tH1+2.8)+'s';
+  var toc=document.querySelector('.hero .toc'); if(toc) toc.style.transitionDelay=(tH1+2.6)+'s';
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     pains.forEach(function(li){li.classList.add('in')});
-    [h1,mk,story,mk3].forEach(function(e){if(e)e.classList.add('in')});
+    [h1,mk,story,mk3,toc].forEach(function(e){if(e)e.classList.add('in')});
   })});
 
   // ---- 下の節（見えたら出す） ----
@@ -37,10 +38,11 @@
   // 輪：1つ目が見えたら、1→2→3→4の順に出て光り、最後に↻が回る
   var runSpiral=function(){
     spRows.forEach(function(r,i){
-      setTimeout(function(){r.classList.add('in')},i*900);
-      setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit')});r.classList.add('lit')},i*900+500);
+      setTimeout(function(){r.classList.add('in')},i*1100);
+      setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit');if(x!==r&&spRows.indexOf(x)<i)x.classList.add('done')});r.classList.add('lit')},i*1100+500);
     });
-    setTimeout(function(){if(spLoop)spLoop.classList.add('in')},spRows.length*900+300);
+    setTimeout(function(){if(spLoop)spLoop.classList.add('in')},spRows.length*1100+300);
+    setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit');x.classList.add('done')})},spRows.length*1100+1900);
   };
   var show=function(e){
     if(e===spRows[0]){runSpiral();return}
