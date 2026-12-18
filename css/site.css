@@ -315,10 +315,11 @@ img{max-width:100%}
   .sp-end .serif{font-size:17px !important}
 }
 .js-anim .sp-row{opacity:0;transform:translateY(18px)}
-.js-anim .sp-row.in{opacity:1;transform:none;transition:opacity 1.2s ease,transform 1.2s ease}
+.js-anim .sp-row.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.sp-stage{transition:background .45s ease,border-color .45s ease,box-shadow .45s ease,transform .45s ease}.sp-t,.sp-s,.sp-n{transition:color .45s ease}
 .js-anim .sp-loop{opacity:0}
-.js-anim .sp-loop.in{opacity:1;transition:opacity 1.2s ease}
-.sp-loop.in .sp-ring{animation:spSpin 1.6s cubic-bezier(.3,0,.2,1) .3s 1}
+.js-anim .sp-loop.in{opacity:1;transition:opacity .6s ease}
+.sp-ring{will-change:transform}
 @keyframes spSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.js-anim .sp-row,.js-anim .sp-loop{opacity:1 !important;transform:none !important;transition:none !important}.sp-loop.in .sp-ring{animation:none}}
 

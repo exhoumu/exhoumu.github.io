@@ -28,30 +28,40 @@
   q('#change .chg-row:not(.chg-hd)').forEach(function(r){els.push(r)});
   q('main > section:not(.hero) h2').forEach(function(h){h.classList.add('a-up');els.push(h)});
   var spRows=q('.sp-row'); var spLoop=document.querySelector('.sp-loop'); var spMk=document.querySelector('.sp-end .mk3');
-  if(spRows.length) els.push(spRows[0]);
   if(spMk) els.push(spMk);
   q('.fit-box').forEach(function(box){
     Array.prototype.slice.call(box.querySelectorAll('.fit-l li')).forEach(function(li,i){li.style.transitionDelay=(0.2+i*0.22)+'s';els.push(li)});
   });
   var img=document.querySelector('.pf figure img'); if(img) els.push(img);
   var pmk=document.querySelector('.pf .mk'); if(pmk) els.push(pmk);
-  // 輪：1つ目が見えたら、1→2→3→4の順に出て光り、最後に↻が回る
-  var runSpiral=function(){
+  // 輪：スクロールに合わせて。画面の6割の高さの線を越えた段が出て光り、前の段は金のふちで残る。最後の段を越えると↻がスクロールに合わせて回る。戻れば戻る。
+  var spIdx=-2;
+  var spUpdate=function(){
+    if(!spRows.length) return;
+    var line=window.innerHeight*0.6, cur=-1;
+    spRows.forEach(function(r,i){var t=r.getBoundingClientRect(); if(t.top+t.height*0.35<line) cur=i});
+    var loopOn=false, rot=0;
+    if(spLoop){var lr=spLoop.getBoundingClientRect(); loopOn=lr.top+lr.height/2<line;
+      // ↻は、↻の行が線を越えてから画面の35%ぶんスクロールする間に1回転
+      var prog=Math.max(0,Math.min(1,(line-(lr.top+lr.height/2))/(window.innerHeight*0.35))); rot=prog*360;
+      var ring=spLoop.querySelector('.sp-ring'); if(ring) ring.style.transform='rotate('+rot+'deg)';}
+    var key=cur+(loopOn?100:0); if(key===spIdx) return; spIdx=key;
     spRows.forEach(function(r,i){
-      setTimeout(function(){r.classList.add('in')},i*1100);
-      setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit');if(x!==r&&spRows.indexOf(x)<i)x.classList.add('done')});r.classList.add('lit')},i*1100+500);
+      r.classList.toggle('in',i<=cur);
+      r.classList.toggle('lit',i===cur&&!loopOn);
+      r.classList.toggle('done',i<cur||(loopOn&&i<=cur));
     });
-    setTimeout(function(){if(spLoop)spLoop.classList.add('in')},spRows.length*1100+300);
-    setTimeout(function(){spRows.forEach(function(x){x.classList.remove('lit');x.classList.add('done')})},spRows.length*1100+1900);
+    if(spLoop) spLoop.classList.toggle('in',loopOn);
   };
   var show=function(e){
-    if(e===spRows[0]){runSpiral();return}
     e.classList.add('in');
     if(e.classList.contains('mae-card')){
       var m=e.querySelector('.mk4'); if(m){m.style.transitionDelay=(parseFloat(e.style.transitionDelay||0)+1.0)+'s';m.classList.add('in')}
     }
   };
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(show);return}
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(show);spRows.forEach(function(r){r.classList.add('in','done')});if(spLoop)spLoop.classList.add('in');return}
+  var spTick=false; window.addEventListener('scroll',function(){if(spTick)return;spTick=true;requestAnimationFrame(function(){spTick=false;spUpdate()})},{passive:true});
+  window.addEventListener('resize',spUpdate); spUpdate();
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -18% 0px'});
     els.forEach(function(e){io.observe(e)});
