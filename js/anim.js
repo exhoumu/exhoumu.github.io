@@ -165,3 +165,58 @@ q.addEventListener('mouseleave',function(){d.classList.remove('on')});
   setTimeout(run, reduce?0:tStart);
   var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(ul.querySelector('.px-svg')){build()}},200)});
 })();
+// 2026-12-19 「変わること」のカード：見えたら表（これまで）を少し見せてから、くるっと裏（私がやること）へ。押すとまた返る
+(function(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.fl-grid .fl')); if(!cards.length) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 霧：押した札のところだけ、めくれると同時に晴れる。戻すとまた霧がかかる
+  var fog=document.querySelector('.fl-fog'), k=cards.map(function(){return 0}), raf=0;
+  var EDGE='linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent)';
+  var fogDraw=function(){ if(!fog) return; var L=[];
+    cards.forEach(function(c,i){ if(k[i]<=0.001) return; var e=k[i]*k[i]*(3-2*k[i]);
+      var x=c.offsetLeft+28+c.offsetWidth/2, y=c.offsetTop+28+c.offsetHeight/2, rx=c.offsetWidth*0.95*e, ry=c.offsetHeight*0.95*e;
+      L.push('radial-gradient(ellipse '+rx.toFixed(0)+'px '+ry.toFixed(0)+'px at '+x.toFixed(0)+'px '+y.toFixed(0)+'px,transparent 62%,#000 100%)'); });
+    var m=(L.length?L.join(',')+',':'')+EDGE, n=L.length+2;
+    fog.style.webkitMaskImage=m; fog.style.maskImage=m;
+    fog.style.webkitMaskComposite=Array(n).fill('source-in').join(','); fog.style.maskComposite=Array(n).fill('intersect').join(','); };
+  var fogGo=function(){ if(raf) return; var last=performance.now();
+    (function tick(t){ var dt=Math.min(64,t-last)/1000; last=t; var moving=false;
+      cards.forEach(function(c,i){ var goal=c.classList.contains('on')?1:0; if(k[i]===goal) return;
+        k[i]=goal? Math.min(1,k[i]+dt/(reduce?0.01:1.1)) : Math.max(0,k[i]-dt/(reduce?0.01:1.4)); moving=true; });
+      fogDraw(); raf=moving?requestAnimationFrame(tick):0; })(last); };
+  window.addEventListener('resize',fogDraw);
+  cards.forEach(function(c){
+    c.addEventListener('click',function(e){ if(e.target.closest('a')) return; c.classList.toggle('on'); c.setAttribute('aria-pressed',c.classList.contains('on')); fogGo(); });
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on');fogGo()} });
+  });
+  // 2026-12-19 自動ではめくらない。カルタのように、押した札だけがめくれる
+  if(reduce||!('IntersectionObserver' in window)){cards.forEach(function(c){c.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; var c=e.target, i=cards.indexOf(c);
+    setTimeout(function(){c.classList.add('in')},(i%3)*140);
+    io.unobserve(c);
+  })},{threshold:.3});
+  cards.forEach(function(c){io.observe(c)});
+})();
+// 2026-12-19 輪（事務所案内と同じ形）：見えたら 1→矢印→2→…→4→矢印 の順に灯り、最後に金の点が輪を回り続ける。その後「辞めると言われる前に動きます。」に線
+(function(){
+  var rg=document.querySelector('.rg'); if(!rg) return;
+  var ns=Array.prototype.slice.call(rg.querySelectorAll('.rg-n'));
+  var mk=document.querySelector('.sp-end .mk3');
+  var setTrack=function(){ if(!ns.length) return; var r=rg.getBoundingClientRect(), a=ns[0].getBoundingClientRect(), b=ns[ns.length-1].getBoundingClientRect();
+    rg.style.setProperty('--rg-top',(a.top-r.top+a.height/2)+'px'); rg.style.setProperty('--rg-bot',(r.bottom-b.bottom+b.height/2)+'px'); };
+  setTrack(); window.addEventListener('resize',setTrack);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finish=function(){ var m=rg.querySelector('animateMotion'); if(m&&m.beginElement) try{m.beginElement()}catch(e){} if(mk) setTimeout(function(){mk.classList.add('in')},900); };
+  if(reduce||!('IntersectionObserver' in window)){ ns.forEach(function(n){n.classList.add('lit')}); rg.classList.add('s1','s2','s3','s4','s5'); finish(); return; }
+  var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; io.disconnect();
+    var step=0; (function go(){ if(step<4) ns[step].classList.add('lit'); step++; rg.classList.add('s'+step);
+      if(step<5) setTimeout(go,step===4?700:850); else finish(); })();
+  },{threshold:.45});
+  io.observe(rg);
+})();
+(function(){
+  var s=document.querySelector('.fl-sam'); if(!s) return;
+  if(!('IntersectionObserver' in window)){s.classList.add('in');return}
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){s.classList.add('in');io.disconnect()} },{threshold:.5}); io.observe(s);
+})();
