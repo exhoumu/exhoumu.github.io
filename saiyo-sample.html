@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【見本】採用ページ｜株式会社みほん清掃（架空の会社）</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1D3B3A;--mint:#2FA39A;--mint2:#7FD3C7;--sun:#F4C44E;--paper:#FBFAF6;--dirt:#8B7A5E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.mf{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+/* 見本のお知らせ */
+.note{background:#1D1D1F;color:#F2F2F2;font-size:13px;line-height:1.7;padding:9px 0;position:relative;z-index:30}
+.note .wrap{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;align-items:center}
+.note b{color:var(--sun);font-weight:700}
+.note a{color:#F2F2F2;text-underline-offset:3px;white-space:nowrap}
+/* ヒーロー：汚れを拭くと見出しが出る */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 80% 20%,#E9F7F4 0,transparent 55%),linear-gradient(180deg,#FFFFFF,#F0F8F6)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .co{margin:0;font-size:14px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+.hero h1{margin:14px 0 0;font-size:clamp(30px,5.4vw,58px);line-height:1.35;font-weight:900;letter-spacing:.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero .sub{margin:22px 0 0;font-size:17px;line-height:2;max-width:560px}
+.hero .shine{position:absolute;font-size:28px;color:var(--sun);opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+#grime{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:none}
+.hint{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(29,59,58,.86);color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.mopc{position:absolute;z-index:4;width:110px;height:150px;pointer-events:none;transform:translate(-50%,-92%) rotate(-12deg);transition:opacity .3s;opacity:0}
+/* はたらく人 */
+.sec{padding:96px 0}
+.eb{margin:0;font-size:13px;letter-spacing:.24em;color:var(--mint);font-weight:700}
+.h2{margin:10px 0 0;font-size:clamp(26px,3.6vw,38px);line-height:1.5;font-weight:900}
+.staff{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-top:44px}
+.staff-ill{position:relative;height:360px;border-radius:24px;background:linear-gradient(160deg,#DFF3EF,#FFF6DC);overflow:hidden}
+.staff-ill svg{position:absolute;left:50%;bottom:0;width:250px;transform:translate(-50%,40px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.staff-ill.in svg{transform:translate(-50%,0);opacity:1}
+.staff-ill .tag{position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;font-size:12px;padding:4px 12px;color:#666}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:24px 26px;font-size:17px;line-height:2;box-shadow:6px 6px 0 var(--mint2);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .8s .6s,transform .8s .6s}
+.bubble::before{content:"";position:absolute;left:-14px;top:40px;width:22px;height:22px;background:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.staff.in .bubble{opacity:1;transform:none}
+.bubble .who{display:block;margin-top:10px;font-size:13px;color:#6B7B7A}
+/* 不安を拭いて、大丈夫に変える */
+.worry{background:linear-gradient(180deg,#F0F8F6,#FFFFFF)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.card{position:relative;height:250px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -22px rgba(29,59,58,.45)}
+.card .bf,.card .af{position:absolute;inset:0;padding:30px 26px;display:flex;flex-direction:column;justify-content:center}
+.card .bf{background:#D9D2C3 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");color:#5C5345}
+.card .bf p{margin:0;font-size:20px;font-weight:700;line-height:1.6}
+.card .bf small{display:block;margin-top:8px;font-size:13px}
+.card .af{background:linear-gradient(150deg,#FFFFFF,#E3F6F2);clip-path:inset(0 0 0 100%)}
+.card .af b{font-size:23px;line-height:1.5;color:var(--mint)}
+.card .af p{margin:10px 0 0;font-size:15px;line-height:1.9}
+.card .af .sp{position:absolute;right:18px;top:14px;font-size:24px;color:var(--sun);opacity:0}
+.card .mop{position:absolute;top:-20px;left:105%;width:120px;height:300px;z-index:2;pointer-events:none}
+.card.go .af{animation:wipe 1.5s cubic-bezier(.5,0,.3,1) forwards}
+.card.go .mop{animation:mopx 1.5s cubic-bezier(.5,0,.3,1) forwards}
+.card.go .af .sp{animation:sp 1.6s ease 1.4s 2}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes mopx{0%{left:105%}100%{left:-45%}}
+@keyframes sp{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+.ex{margin:18px 0 0;font-size:13px;color:#6B7B7A}
+/* 1日の流れ */
+.day{margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.step{position:relative;background:#fff;border-radius:18px;padding:22px 18px;border:2px solid #E4F1EE;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.step.in{opacity:1;transform:none}
+.step .t{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:22px;color:var(--mint)}
+.step h3{margin:6px 0 6px;font-size:17px}
+.step p{margin:0;font-size:14px;line-height:1.8}
+/* 数字 */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.num{border-radius:22px;padding:28px 24px;background:var(--ink);color:#fff;text-align:center}
+.num .v{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:52px;line-height:1.1;color:var(--sun)}
+.num .v small{font-size:20px;color:#fff;margin-left:4px}
+.num p{margin:8px 0 0;font-size:15px}
+/* 応募 */
+.cta{text-align:center;background:radial-gradient(circle at 50% 0,#FFF3CF,transparent 60%),#fff}
+.apply{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:22px 46px;border-radius:999px;font-size:20px;font-weight:900;color:var(--ink);background:linear-gradient(120deg,var(--sun),#FFE08A 60%,var(--sun));box-shadow:0 10px 0 #C99A21,0 18px 30px -10px rgba(201,154,33,.6);border:0;cursor:not-allowed;overflow:hidden}
+.apply::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-40%}100%{left:130%}}
+.foot{background:#1D1D1F;color:#DADADA;font-size:13.5px;line-height:1.9;padding:34px 0}
+.foot a{color:#fff}
+@media (max-width:860px){
+  .hero{min-height:82vh}.hero .sub{font-size:15.5px}
+  .staff{grid-template-columns:1fr;gap:28px}.staff-ill{height:300px}
+  .bubble::before{left:40px;top:-13px;border-left:2px solid var(--ink);border-bottom:0;border-top:2px solid var(--ink)}
+  .cards,.nums{grid-template-columns:1fr}.day{grid-template-columns:1fr 1fr}
+  .sec{padding:68px 0}.apply{font-size:17px;padding:18px 30px}
+}
+@media (prefers-reduced-motion: reduce){.card .af{clip-path:none}.card .mop{display:none}.step,.bubble,.staff-ill svg{opacity:1;transform:none;transition:none}.apply::after,.hero .shine{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="note"><div class="wrap"><span><b>見本です</b>　これは育守法務事務所がつくった「求職者向けホームページ（採用ページ）」の見本です。実在の会社・人物ではありません。</span><a href="index.html#change">← 育守法務事務所のページに戻る</a></div></div>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <p class="co">株式会社みほん清掃（札幌市・架空の会社）　スタッフ募集</p>
+    <h1 class="mf">あなたの<em>「きれいにしたい」</em>が、<br>札幌の朝をつくる。</h1>
+    <p class="sub">オフィスビルや病院を、朝のうちにピカピカに。ありがとうと言われる仕事を、いっしょに始めませんか。</p>
+    <span class="shine" style="left:62%;top:12%">✦</span><span class="shine" style="left:8%;top:70%;animation-delay:.8s">✦</span><span class="shine" style="left:85%;top:62%;animation-delay:1.5s">✦</span>
+  </div>
+  <canvas id="grime" aria-hidden="true"></canvas>
+  <svg class="mopc" id="mopc" viewBox="0 0 110 150" aria-hidden="true"><rect x="51" y="0" width="8" height="104" rx="4" fill="#C98B4B"/><rect x="18" y="100" width="74" height="12" rx="6" fill="#2FA39A"/><g fill="#EDEDED" stroke="#C9C9C9" stroke-width="1"><rect x="20" y="110" width="7" height="38" rx="3.5"/><rect x="30" y="110" width="7" height="40" rx="3.5"/><rect x="40" y="110" width="7" height="37" rx="3.5"/><rect x="50" y="110" width="7" height="40" rx="3.5"/><rect x="60" y="110" width="7" height="38" rx="3.5"/><rect x="70" y="110" width="7" height="40" rx="3.5"/><rect x="80" y="110" width="7" height="36" rx="3.5"/></g></svg>
+  <div class="hint" id="hint">画面をなぞって、汚れを拭いてみてください</div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eb">PEOPLE</p>
+    <h2 class="h2 mf">いっしょに働く人</h2>
+    <div class="staff" id="staff">
+      <div class="staff-ill" id="staffIll">
+        <span class="tag">ここに実際の社員の写真が入ります</span>
+        <svg viewBox="0 0 250 330" aria-hidden="true">
+                    <ellipse cx="125" cy="322" rx="90" ry="8" fill="#1D3B3A" opacity=".12"/>
+          <path d="M70 330 L78 220 Q80 196 104 190 L146 190 Q170 196 172 220 L180 330 Z" fill="#2FA39A"/>
+          <path d="M104 190 L125 222 L146 190 Z" fill="#fff"/>
+          <rect x="108" y="150" width="34" height="44" rx="12" fill="#F2C9A6"/>
+          <circle cx="125" cy="118" r="46" fill="#F6D2B2"/>
+          <path d="M79 112 Q80 66 125 66 Q172 66 171 114 Q160 92 125 90 Q94 92 79 112 Z" fill="#3A2A22"/>
+          <path d="M79 100 Q125 76 171 100 L171 108 Q125 90 79 108 Z" fill="#2FA39A"/>
+          <circle cx="108" cy="122" r="4.2" fill="#3A2A22"/><circle cx="142" cy="122" r="4.2" fill="#3A2A22"/>
+          <path d="M110 140 Q125 152 140 140" stroke="#3A2A22" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <circle cx="98" cy="136" r="6" fill="#F4A8A0" opacity=".55"/><circle cx="152" cy="136" r="6" fill="#F4A8A0" opacity=".55"/>
+          <line x1="190" y1="120" x2="168" y2="306" stroke="#C98B4B" stroke-width="8" stroke-linecap="round"/><rect x="136" y="302" width="64" height="10" rx="5" fill="#1D3B3A"/><g fill="#F1F1F1" stroke="#CFCFCF"><rect x="139" y="310" width="7" height="16" rx="3.5"/><rect x="149" y="310" width="7" height="18" rx="3.5"/><rect x="159" y="310" width="7" height="15" rx="3.5"/><rect x="169" y="310" width="7" height="18" rx="3.5"/><rect x="179" y="310" width="7" height="16" rx="3.5"/><rect x="189" y="310" width="7" height="17" rx="3.5"/></g><path d="M150 205 Q176 214 184 176" stroke="#2FA39A" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <circle cx="185" cy="172" r="11" fill="#F2C9A6"/>
+                  </svg>
+      </div>
+      <div class="bubble">前は飲食店で働いていました。掃除の仕事は初めてで不安でしたが、最初の3日間は先輩がずっととなりで教えてくれて、気づいたら1か月。いまは、朝きれいになったロビーを見るのが楽しみです。<span class="who">清掃スタッフ・入社2年目（見本の文章です）</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec worry">
+  <div class="wrap">
+    <p class="eb">WORRY → OK</p>
+    <h2 class="h2 mf">その不安、拭いておきました。</h2>
+    <div class="cards" id="cards">
+      <div class="card"><div class="bf"><p>異業種への転職が、不安…</p><small>掃除の仕事、したことがない</small></div><div class="af"><span class="sp">✦</span><b>未経験でも大丈夫！</b><p>最初の3日間は、先輩がとなりで一つずつ教えます。道具の使い方から始めます。</p></div><svg class="mop" viewBox="0 0 120 300" aria-hidden="true"><rect x="56" y="0" width="9" height="210" rx="4.5" fill="#C98B4B" transform="rotate(14 60 150)"/><g transform="rotate(14 60 150)"><rect x="18" y="205" width="84" height="13" rx="6.5" fill="#2FA39A"/><g fill="#F1F1F1" stroke="#CFCFCF"><rect x="20" y="216" width="8" height="58" rx="4"/><rect x="31" y="216" width="8" height="62" rx="4"/><rect x="42" y="216" width="8" height="56" rx="4"/><rect x="53" y="216" width="8" height="62" rx="4"/><rect x="64" y="216" width="8" height="58" rx="4"/><rect x="75" y="216" width="8" height="62" rx="4"/><rect x="86" y="216" width="8" height="55" rx="4"/></g></g></svg></div>
+      <div class="card"><div class="bf"><p>体力に自信がない…</p><small>立ち仕事、続けられるかな</small></div><div class="af"><span class="sp">✦</span><b>1日4時間からOK！</b><p>はじめは短い時間から。重い機械は2人で運びます。</p></div><svg class="mop" viewBox="0 0 120 300" aria-hidden="true"><rect x="56" y="0" width="9" height="210" rx="4.5" fill="#C98B4B" transform="rotate(14 60 150)"/><g transform="rotate(14 60 150)"><rect x="18" y="205" width="84" height="13" rx="6.5" fill="#2FA39A"/><g fill="#F1F1F1" stroke="#CFCFCF"><rect x="20" y="216" width="8" height="58" rx="4"/><rect x="31" y="216" width="8" height="62" rx="4"/><rect x="42" y="216" width="8" height="56" rx="4"/><rect x="53" y="216" width="8" height="62" rx="4"/><rect x="64" y="216" width="8" height="58" rx="4"/><rect x="75" y="216" width="8" height="62" rx="4"/><rect x="86" y="216" width="8" height="55" rx="4"/></g></g></svg></div>
+      <div class="card"><div class="bf"><p>人間関係が、心配…</p><small>知らない人ばかりの職場</small></div><div class="af"><span class="sp">✦</span><b>少人数のチームで動きます</b><p>3〜4人のチームで現場へ。困ったら、すぐ聞ける距離です。</p></div><svg class="mop" viewBox="0 0 120 300" aria-hidden="true"><rect x="56" y="0" width="9" height="210" rx="4.5" fill="#C98B4B" transform="rotate(14 60 150)"/><g transform="rotate(14 60 150)"><rect x="18" y="205" width="84" height="13" rx="6.5" fill="#2FA39A"/><g fill="#F1F1F1" stroke="#CFCFCF"><rect x="20" y="216" width="8" height="58" rx="4"/><rect x="31" y="216" width="8" height="62" rx="4"/><rect x="42" y="216" width="8" height="56" rx="4"/><rect x="53" y="216" width="8" height="62" rx="4"/><rect x="64" y="216" width="8" height="58" rx="4"/><rect x="75" y="216" width="8" height="62" rx="4"/><rect x="86" y="216" width="8" height="55" rx="4"/></g></g></svg></div>
+    </div>
+    <p class="ex">※ 見本の文章です。実際のページでは、御社の本当の教え方・働き方を書きます。</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eb">ONE DAY</p>
+    <h2 class="h2 mf">ある日の流れ（見本）</h2>
+    <div class="day" id="day">
+      <div class="step"><span class="t">7:00</span><h3>現場に集合</h3><p>今日の担当と道具を確認。</p></div>
+      <div class="step"><span class="t">7:15</span><h3>ロビーと通路</h3><p>人が来る前に、床と入口をきれいに。</p></div>
+      <div class="step"><span class="t">9:00</span><h3>ひと休み</h3><p>チームでお茶。ここが一番にぎやか。</p></div>
+      <div class="step"><span class="t">9:30</span><h3>トイレ・給湯室</h3><p>チェック表で、やり忘れゼロ。</p></div>
+      <div class="step"><span class="t">11:00</span><h3>おつかれさま</h3><p>午後は自分の時間に。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#F0F8F6">
+  <div class="wrap">
+    <p class="eb">NUMBERS</p>
+    <h2 class="h2 mf">数字で見る、みほん清掃（見本）</h2>
+    <div class="nums">
+      <div class="num"><div class="v">8<small>割</small></div><p>清掃の仕事は未経験で入った人</p></div>
+      <div class="num"><div class="v">4<small>時間</small></div><p>1日の短い勤務から選べる</p></div>
+      <div class="num"><div class="v">3<small>日間</small></div><p>先輩がとなりで教える期間</p></div>
+    </div>
+    <p class="ex">※ 見本の数字です。実在の会社のデータではありません。</p>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <h2 class="h2 mf">まずは、見学からどうぞ。</h2>
+    <p style="margin:14px 0 0;font-size:16px;line-height:2">朝の現場を、1時間だけ見に来ませんか。</p>
+    <button class="apply mf" type="button" disabled>見学・応募する　<span>→</span></button>
+    <p class="ex">見本のため、ボタンは押せません。</p>
+  </div>
+</section>
+
+<div class="foot"><div class="wrap">このページは、社会保険労務士事務所「育守（いくす）法務事務所」がつくった、求職者向けホームページ（採用ページ）の見本です。会社名・人物・文章・数字はすべて架空のものです。<br>実際のページは、御社の仕事・道具・働く人に合わせて、演出から考えてつくります。<br><a href="index.html#change">← 育守法務事務所のページに戻る</a></div></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- ヒーロー：汚れを拭く ----
+  var hero=document.getElementById('hero'), cv=document.getElementById('grime'), ctx=cv.getContext('2d'), hint=document.getElementById('hint'), mop=document.getElementById('mopc');
+  var W,H,cleared=false,touched=false;
+  function paint(){
+    var r=hero.getBoundingClientRect(); W=cv.width=r.width; H=cv.height=r.height;
+    ctx.globalCompositeOperation='source-over';
+    var g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'rgba(122,104,74,.9)'); g.addColorStop(1,'rgba(96,84,62,.92)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(var i=0;i<900;i++){ctx.fillStyle='rgba('+(60+Math.random()*60|0)+','+(50+Math.random()*50|0)+','+(35+Math.random()*30|0)+','+(Math.random()*.35)+')';var s=Math.random()*38+4;ctx.beginPath();ctx.ellipse(Math.random()*W,Math.random()*H,s,s*(.4+Math.random()*.6),Math.random()*3,0,7);ctx.fill()}
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.font='700 '+Math.max(16,W*0.02)+'px sans-serif';
+  }
+  function wipe(x,y){
+    ctx.globalCompositeOperation='destination-out';
+    var rw=Math.max(80,W*0.09), rh=rw*0.55;
+    var gr=ctx.createRadialGradient(x,y,rh*0.2,x,y,rw);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.ellipse(x,y,rw,rh,0,0,7); ctx.fill();
+  }
+  function ratio(){var d=ctx.getImageData(0,0,W,H).data,c=0,n=0;for(var i=3;i<d.length;i+=400){n++;if(d[i]<40)c++}return c/n}
+  function finish(){if(cleared)return;cleared=true;cv.style.transition='opacity .8s';cv.style.opacity=0;mop.style.opacity=0;hint.style.opacity=0;setTimeout(function(){cv.style.display='none'},900)}
+  var chk=0;
+  function move(e){
+    var r=hero.getBoundingClientRect(), p=e.touches?e.touches[0]:e, x=p.clientX-r.left, y=p.clientY-r.top;
+    if(!touched){touched=true;hint.style.opacity=0}
+    mop.style.opacity=1; mop.style.left=x+'px'; mop.style.top=y+'px';
+    wipe(x,y); if(++chk%12===0&&ratio()>.55) finish();
+  }
+  if(reduce){cv.style.display='none';hint.style.display='none'}
+  else{
+    paint();
+    cv.addEventListener('pointermove',move); cv.addEventListener('touchmove',move,{passive:true});
+    cv.addEventListener('pointerleave',function(){mop.style.opacity=0});
+    // 触らない人のために、2.5秒たったらモップが自動で拭く
+    setTimeout(function(){ if(touched||cleared) return; hint.style.opacity=0; var t0=null,D=2600;
+      requestAnimationFrame(function f(ts){ if(touched){return} if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/D);
+        var rows=5, kk=k*rows, row=Math.floor(kk), fr=kk-row, x=(row%2?1-fr:fr)*W*1.05-W*0.02, y=H*(0.12+row*0.19);
+        mop.style.opacity=1; mop.style.left=x+'px'; mop.style.top=y+'px'; wipe(x,y); wipe(x,y+H*0.08);
+        if(k<1) requestAnimationFrame(f); else finish(); });
+    },2500);
+    window.addEventListener('resize',function(){if(!cleared)paint()});
+  }
+  // ---- 見えたら動く ----
+  function io(el,cb,th){if(!('IntersectionObserver' in window)||reduce){cb();return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cb();o.disconnect()}})},{threshold:th||.35});o.observe(el)}
+  var staff=document.getElementById('staff');
+  io(staff,function(){document.getElementById('staffIll').classList.add('in');staff.classList.add('in')});
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  io(document.getElementById('cards'),function(){cards.forEach(function(c,i){setTimeout(function(){c.classList.add('go')},400+i*900)})},.4);
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  io(document.getElementById('day'),function(){steps.forEach(function(s,i){setTimeout(function(){s.classList.add('in')},i*220)})});
+})();
+</script>
+</body>
+</html>

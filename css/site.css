@@ -164,8 +164,8 @@ img{max-width:100%}
 .js-anim #change .chg-row:not(.chg-hd) .chg-ar{display:inline-block;opacity:0;transform:translateX(-22px)}
 .js-anim #change .chg-row:not(.chg-hd) .chg-a{opacity:0;transform:translateX(28px)}
 .js-anim #change .chg-row.in .chg-b{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
-.js-anim #change .chg-row.in .chg-ar{opacity:1;transform:none;transition:opacity 1.3s ease 1.7s,transform 1.3s ease 1.7s}
-.js-anim #change .chg-row.in .chg-a{opacity:1;transform:none;transition:opacity 2s ease 2.8s,transform 2s ease 2.8s}
+.js-anim #change .chg-row.in .chg-ar{opacity:1;transform:none;transition:opacity 1.1s ease 1.3s,transform 1.1s ease 1.3s}
+.js-anim #change .chg-row.in .chg-a{opacity:1;transform:none;transition:opacity 1.8s ease 2.1s,transform 1.8s ease 2.1s}
 .js-anim .a-up{opacity:0;transform:translateY(24px)}
 .js-anim .a-up.in{opacity:1;transform:none;transition:opacity 1.8s ease,transform 1.8s ease}
 @media (prefers-reduced-motion: reduce){.js-anim .hero figure img,.js-anim .hero .bubble,.js-anim .hero ul li,.js-anim .a-up,.js-anim #change .chg-row *{opacity:1 !important;transform:none !important;transition:none !important}}
@@ -401,3 +401,14 @@ img{max-width:100%}
 52%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
 @media (max-width:860px){.aiq-wrap{margin-top:26px}.aiq-btn{min-width:0;width:100%;padding:20px 54px 20px 22px}.aiq-t{font-size:20px}.aiq-ar{right:20px}.aiq-btn .sp-br{display:inline}}
 @media (prefers-reduced-motion: reduce){.aiq-btn::after{animation:none}.js-anim .aiq-btn{opacity:1;transform:none}.js-anim .aiq-btn.in .aiq-t,.aiq-btn:hover .aiq-t{animation:none}}
+
+/* 2026-12-19 冒頭の3つの悩みに、筆が出てきて墨で×を書く（「潰しに行きます。」の墨のあと）。js/anim.js が SVG を足す */
+.pains{position:relative}
+.px-svg{position:absolute;overflow:visible;pointer-events:none;z-index:2}
+.px-svg .px-ink{fill:none;stroke:#141821;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.px-svg .px-brush{transition:opacity .15s}
+.pains li.px-done{color:#8A90A0;transition:color .6s ease}
+/* 2026-12-19 社会保険労務士とは：横に社労士のバッジ */
+.sr-row{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center}
+.sr-badge{width:220px;height:auto;filter:drop-shadow(0 14px 18px rgba(122,98,48,.28))}
+@media (max-width:860px){.sr-row{grid-template-columns:1fr;gap:20px}.sr-badge{width:150px;justify-self:center;order:-1}}
