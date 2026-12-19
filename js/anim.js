@@ -161,7 +161,7 @@ q.addEventListener('mouseleave',function(){d.classList.remove('on')});
       });
     })();
   }
-  var tStart=(0.5+lis.length*0.6+0.3+1.3+1.0)*1000;
+  var tStart=(0.5+lis.length*0.6+0.3+1.3+0.15)*1000;
   setTimeout(run, reduce?0:tStart);
   var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(ul.querySelector('.px-svg')){build()}},200)});
 })();
