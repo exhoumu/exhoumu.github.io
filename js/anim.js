@@ -68,3 +68,12 @@
     els.forEach(function(e){io.observe(e)});
   })});
 })();
+// 2026-12-19 「AIがあれば、社労士はいらない」ボタン：画面に入ったら出てきて1回ちらつく。PCでマウスをのせると、まわりが少し暗くなる
+(function(){var q=document.querySelector('.aiq-btn');if(!q)return;
+if(!('IntersectionObserver' in window)){q.classList.add('in')}else{
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){q.classList.add('in');o.disconnect()}})},{threshold:.6});o.observe(q)}
+if(!window.matchMedia||!matchMedia('(hover:hover)').matches)return;
+var d=document.createElement('div');d.className='aiq-dim';document.body.appendChild(d);
+q.addEventListener('mouseenter',function(){var r=q.getBoundingClientRect();d.style.setProperty('--x',(r.left+r.width/2)+'px');d.style.setProperty('--y',(r.top+r.height/2)+'px');d.classList.add('on')});
+q.addEventListener('mouseleave',function(){d.classList.remove('on')});
+})();
