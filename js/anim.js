@@ -220,3 +220,10 @@ q.addEventListener('mouseleave',function(){d.classList.remove('on')});
   if(!('IntersectionObserver' in window)){s.classList.add('in');return}
   var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){s.classList.add('in');io.disconnect()} },{threshold:.5}); io.observe(s);
 })();
+
+// 2026-12-20 代表紹介の一問一答：押した質問だけ答えが出る（もう一度押すと閉じる）
+(function(){
+  document.querySelectorAll('.qa-q').forEach(function(b){
+    b.addEventListener('click',function(){ var it=b.parentNode, on=!it.classList.contains('on'); it.classList.toggle('on',on); b.setAttribute('aria-expanded',on); });
+  });
+})();

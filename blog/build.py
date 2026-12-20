@@ -100,7 +100,7 @@ def head(title, desc, url, depth='../', ld=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="{depth}css/site.css?v=20261220a">
+<link rel="stylesheet" href="{depth}css/site.css?v=20261220b">
 <style>
 .bl{{padding:64px 0 88px}}
 .bl .eb{{margin:0;font-size:12px;letter-spacing:.2em;color:#7A6230}}
@@ -226,7 +226,7 @@ def cta(kind, d):
         return f'<div class="cta"><p>会社の労務管理の状況と、使えるかもしれない助成金の目安が、30秒で分かります。会社名や連絡先の入力はいりません。</p><a class="b" href="../check.html">30秒チェックを始める</a>{pre}</div>'
     if kind == 'shiryo':
         return f'<div class="cta"><p>事務所案内（料金のご案内つき）を、PDFでお送りします。</p><a class="b" href="{SHIRYO}">資料請求（PDF）</a>{pre}</div>'
-    return f'<div class="cta"><p>人事や労務のことで気になることがあれば、お気軽にご相談ください。</p><a class="b" href="../index.html#contact">ご相談・お問い合わせ</a>{pre}</div>'
+    return ''  # 2026-12-20 代表：記事の最後に毎回「ご相談」を付けない
 
 RISHOKU = '<a class="rcost" href="../rishoku-cost.html"><span class="rq">社員が1人辞めると、いくらかかる？</span><span class="rl">離職コストを計算してみる →</span></a>\n      '
 BY = '<div class="by"><img src="../img/inaishi.jpg" alt="稲石 楓季"><p><strong>稲石 楓季</strong>（いないし ふうき）<br>社会保険労務士。育守法務事務所 代表。大手社会保険労務士法人で3年間、実務を経験。</p></div>'

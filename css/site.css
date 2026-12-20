@@ -460,6 +460,29 @@ img{max-width:100%}
 .js-anim .fl-sam{opacity:0;transform:translateX(14px);transition:opacity 1.2s ease,transform 1.2s ease}
 .js-anim .fl-sam.in{opacity:.9;transform:none}
 @media (prefers-reduced-motion: reduce){.fl-in{transition:none}.fl-fog{animation:none}.js-anim .fl,.js-anim .fl-sam{opacity:1;transform:none}}
+/* 代表紹介の一問一答：答えは隠しておき、押した質問だけ吹き出しで出る */
+.pf-qa{margin-top:44px}
+.qa-note{margin:6px 0 0;font-size:14px;color:#6A7488}
+.qa-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.qa-i{border-bottom:1px solid #E3DCC8}
+.qa-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;padding:14px 4px;font-size:16.5px;color:#0D1B42}
+.qa-q:focus-visible{outline:2px solid #C9A961;outline-offset:2px}
+.qa-k{flex:none;font-family:'Noto Serif JP',serif;font-size:24px;font-weight:600;color:#C9A961;line-height:1;width:22px;text-align:center;transition:transform .4s ease}
+.qa-qt{flex:1;font-weight:600;transition:color .3s}
+.qa-q:hover .qa-qt{color:#24407F}
+.qa-pl{flex:none;position:relative;width:16px;height:16px}
+.qa-pl::before,.qa-pl::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:#9AA3B5;transition:transform .35s ease,background .3s}
+.qa-pl::after{transform:rotate(90deg)}
+.qa-i.on .qa-pl::after{transform:rotate(0)}
+.qa-i.on .qa-pl::before,.qa-i.on .qa-pl::after{background:#C9A961}
+.qa-i.on .qa-q .qa-k{transform:rotate(-12deg) scale(1.1)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.qa-a>div{overflow:hidden}
+.qa-i.on .qa-a{grid-template-rows:1fr}
+.qa-a p{position:relative;margin:2px 0 16px 36px;padding:14px 18px;background:#FFFEF8;border:1px solid #E6DCC0;border-radius:4px 16px 16px 16px;font-size:15.5px;line-height:1.9;color:#26384F;opacity:0;transform:translateY(-6px);transition:opacity .4s ease .1s,transform .4s ease .1s}
+.qa-i.on .qa-a p{opacity:1;transform:none}
+.qa-a .qa-k.a{display:inline-block;width:auto;margin-right:10px;font-size:18px;vertical-align:-1px}
+@media (max-width:860px){.qa-q{font-size:15.5px}.qa-a p{margin-left:10px}}
 /* 輪（事務所案内と同じ形） */
 .rg{position:relative;max-width:720px;margin-left:auto;margin-right:auto;aspect-ratio:720/560}
 .rg-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
