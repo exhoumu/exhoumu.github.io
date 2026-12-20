@@ -105,7 +105,7 @@
       <p class="ss-src">くわしくは国の案内：<a href="https://www.mhlw.go.jp/stf/newpage_09940.html" target="_blank" rel="noopener">厚生労働省のページ</a></p>
     </article>
       <p class="ss-end">※2026年12月時点の内容です。金額や条件、受付期間は毎年度変わります。どれも「買う前・時給を上げる前」の手続きが必要なので、気になったら早めにご相談ください。</p>
-      <div class="ss-go"><a class="btn" href="check.html">30秒で助成金チェック</a><a class="btn ss-sub" href="index.html">トップへ戻る</a></div>
+      <div class="ss-go"><a class="btn" href="check.html">30秒で助成金チェック</a><a class="btn ss-sub" data-back href="index.html">← 元のページに戻る</a></div>
     </div>
   </section>
 </main>
@@ -142,6 +142,11 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.4});
   cs.forEach(function(c){io.observe(c)});
 })();
+</script>
+<script>
+// 2026-12-20 「戻る」：サイトの中から来たときは、元のページの元の場所に戻る（直接開いたときはトップへ）
+(function(){function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+document.querySelectorAll('a[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(same()&&history.length>1){e.preventDefault();history.back()}})})})();
 </script>
 </body>
 </html>

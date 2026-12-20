@@ -99,7 +99,7 @@ a{color:inherit}
 </head>
 <body>
 
-<div class="note"><div class="wrap"><span><b>見本です</b>　これは育守法務事務所がつくった「求職者向けホームページ（採用ページ）」の見本です。実在の会社・人物ではありません。</span><a href="index.html#change">← 育守法務事務所のページに戻る</a></div></div>
+<div class="note"><div class="wrap"><span><b>見本です</b>　これは育守法務事務所がつくった「求職者向けホームページ（採用ページ）」の見本です。実在の会社・人物ではありません。</span><a data-back href="index.html#change">← 元のページに戻る</a></div></div>
 
 <section class="hero" id="hero">
   <div class="wrap">
@@ -189,7 +189,7 @@ a{color:inherit}
   </div>
 </section>
 
-<div class="foot"><div class="wrap">このページは、社会保険労務士事務所「育守（いくす）法務事務所」がつくった、求職者向けホームページ（採用ページ）の見本です。会社名・人物・文章・数字はすべて架空のものです。<br>実際のページは、御社の仕事・道具・働く人に合わせて、演出から考えてつくります。<br><a href="index.html#change">← 育守法務事務所のページに戻る</a></div></div>
+<div class="foot"><div class="wrap">このページは、社会保険労務士事務所「育守（いくす）法務事務所」がつくった、求職者向けホームページ（採用ページ）の見本です。会社名・人物・文章・数字はすべて架空のものです。<br>実際のページは、御社の仕事・道具・働く人に合わせて、演出から考えてつくります。<br><a data-back href="index.html#change">← 元のページに戻る</a></div></div>
 
 <script>
 (function(){
@@ -247,6 +247,11 @@ a{color:inherit}
   var steps=[].slice.call(document.querySelectorAll('.step'));
   io(document.getElementById('day'),function(){steps.forEach(function(s,i){setTimeout(function(){s.classList.add('in')},i*220)})});
 })();
+</script>
+<script>
+// 2026-12-20 「戻る」：サイトの中から来たときは、元のページの元の場所に戻る（直接開いたときはトップへ）
+(function(){function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+document.querySelectorAll('a[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(same()&&history.length>1){e.preventDefault();history.back()}})})})();
 </script>
 </body>
 </html>

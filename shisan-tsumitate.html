@@ -122,7 +122,7 @@
       <p class="st-help">制度選びから手続き、社員への説明まで、お手伝いします。</p>
 
       <p class="ss-src" style="margin-top:26px">くわしい決まり：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/nenkin/kyoshutsu/index.html" target="_blank" rel="noopener">厚生労働省「確定拠出年金制度」</a>／<a href="https://bpcom.jp/hagukumikikin/" target="_blank" rel="noopener">ベター・プレイス「はぐくみ企業年金」</a></p>
-      <div class="ss-go"><a class="btn ss-sub" href="index.html">トップへ戻る</a></div>
+      <div class="ss-go"><a class="btn ss-sub" data-back href="index.html">← 元のページに戻る</a></div>
     </div>
   </section>
   </main>
@@ -157,6 +157,11 @@
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('in');return}
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.classList.add('in');io.disconnect()}},{threshold:.5}); io.observe(f);
 })();
+</script>
+<script>
+// 2026-12-20 「戻る」：サイトの中から来たときは、元のページの元の場所に戻る（直接開いたときはトップへ）
+(function(){function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+document.querySelectorAll('a[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(same()&&history.length>1){e.preventDefault();history.back()}})})})();
 </script>
 </body>
 </html>

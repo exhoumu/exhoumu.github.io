@@ -81,7 +81,7 @@
       </div>
 
       <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center">
-        <a href="index.html#change" style="color: #0D1B42; font-size: 15px; text-underline-offset: 5px">← トップに戻る</a>
+        <a data-back href="index.html#change" style="color: #0D1B42; font-size: 15px; text-underline-offset: 5px">← 元のページに戻る</a>
       </div>
     </div>
   </section>
@@ -114,5 +114,10 @@
     </div>
   </footer>
 </div>
+<script>
+// 2026-12-20 「戻る」：サイトの中から来たときは、元のページの元の場所に戻る（直接開いたときはトップへ）
+(function(){function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+document.querySelectorAll('a[data-back]').forEach(function(a){a.addEventListener('click',function(e){if(same()&&history.length>1){e.preventDefault();history.back()}})})})();
+</script>
 </body>
 </html>
