@@ -31,7 +31,7 @@ a{color:inherit}
 .hero .sub{margin:22px 0 0;font-size:17px;line-height:2;max-width:560px}
 .hero .shine{position:absolute;font-size:28px;color:var(--sun);opacity:0;animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
-#grime{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:none}
+#grime{position:absolute;inset:0;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:none}
 .hint{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(29,59,58,.86);color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
 .mopc{position:absolute;z-index:4;width:110px;height:150px;pointer-events:none;transform:translate(-50%,-92%) rotate(-12deg);transition:opacity .3s;opacity:0}
 /* はたらく人 */
@@ -223,7 +223,11 @@ a{color:inherit}
   if(reduce){cv.style.display='none';hint.style.display='none'}
   else{
     paint();
-    cv.addEventListener('pointermove',move); cv.addEventListener('touchmove',move,{passive:true});
+    cv.addEventListener('pointermove',function(e){ if(e.pointerType!=='touch') move(e); });
+    // スマホ：拭いている間は画面がスクロール・ゆらゆらしないように止める（拭き終わると汚れの層ごと消えるので、普通にスクロールできる）
+    cv.addEventListener('touchstart',function(e){ e.preventDefault(); move(e); },{passive:false});
+    cv.addEventListener('touchmove',function(e){ e.preventDefault(); move(e); },{passive:false});
+    cv.addEventListener('touchend',function(){ mop.style.opacity=0; });
     cv.addEventListener('pointerleave',function(){mop.style.opacity=0});
     // 触らない人のために、2.5秒たったらモップが自動で拭く
     setTimeout(function(){ if(touched||cleared) return; hint.style.opacity=0; var t0=null,D=2600;
@@ -231,8 +235,8 @@ a{color:inherit}
         var rows=5, kk=k*rows, row=Math.floor(kk), fr=kk-row, x=(row%2?1-fr:fr)*W*1.05-W*0.02, y=H*(0.12+row*0.19);
         mop.style.opacity=1; mop.style.left=x+'px'; mop.style.top=y+'px'; wipe(x,y); wipe(x,y+H*0.08);
         if(k<1) requestAnimationFrame(f); else finish(); });
-    },2500);
-    window.addEventListener('resize',function(){if(!cleared)paint()});
+    },('ontouchstart' in window)?4500:2500);
+    window.addEventListener('resize',function(){if(!cleared&&!touched)paint()});
   }
   // ---- 見えたら動く ----
   function io(el,cb,th){if(!('IntersectionObserver' in window)||reduce){cb();return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cb();o.disconnect()}})},{threshold:th||.35});o.observe(el)}
