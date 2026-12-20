@@ -460,6 +460,15 @@ img{max-width:100%}
 .js-anim .fl-sam{opacity:0;transform:translateX(14px);transition:opacity 1.2s ease,transform 1.2s ease}
 .js-anim .fl-sam.in{opacity:.9;transform:none}
 @media (prefers-reduced-motion: reduce){.fl-in{transition:none}.fl-fog{animation:none}.js-anim .fl,.js-anim .fl-sam{opacity:1;transform:none}}
+/* 代表の写真のとなりに、飼い犬がひょっこり */
+.pf-ph{position:relative;width:100%;max-width:300px}
+.pf figure img.pf-inu{position:absolute;right:-200px;bottom:-6px;width:210px;max-width:none !important;height:auto;box-shadow:none;transform-origin:50% 90%;z-index:2}
+.js-anim .pf figure img.pf-inu{opacity:0;transform:translateY(24px)}
+.js-anim .pf figure img.pf-inu.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.pf figure img.pf-inu.in:hover{animation:inuTilt .7s ease}
+@keyframes inuTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}65%{transform:rotate(4deg)}}
+@media (max-width:860px){.pf-ph{max-width:240px}.pf figure img.pf-inu{right:-70px;bottom:-18px;width:130px}}
+@media (prefers-reduced-motion: reduce){.js-anim .pf figure img.pf-inu{opacity:1 !important;transform:none !important}}
 /* 代表紹介の一問一答：答えは隠しておき、押した質問だけ吹き出しで出る */
 .pf-qa{margin-top:44px}
 .qa-note{margin:6px 0 0;font-size:14px;color:#6A7488}

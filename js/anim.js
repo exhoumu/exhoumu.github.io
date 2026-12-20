@@ -227,3 +227,7 @@ q.addEventListener('mouseleave',function(){d.classList.remove('on')});
     b.addEventListener('click',function(){ var it=b.parentNode, on=!it.classList.contains('on'); it.classList.toggle('on',on); b.setAttribute('aria-expanded',on); });
   });
 })();
+
+// 2026-12-20 飼い犬：見えたら、下からひょっこり出てくる
+(function(){var d=document.querySelector('.pf-inu');if(!d)return;if(!('IntersectionObserver' in window)){d.classList.add('in');return}
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){setTimeout(function(){d.classList.add('in')},400);io.disconnect()}},{threshold:.4});io.observe(d)})();

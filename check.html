@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261220b">
+<link rel="stylesheet" href="css/site.css?v=20261220c">
 <style>
 .chk-hero{padding:64px 0 36px;background:#0D1B42;color:#F7F4EA}
 .chk-hero .eyebrow{color:#C9B78A}
@@ -181,6 +181,9 @@ const SUBS = [
   {id:'keizoku', ps:['over60'], name:'65歳超雇用推進助成金', course:'65歳超継続雇用促進コース', amt:'15万〜240万円', amtNote:'定年を65歳以上に引き上げる、定年をなくす、66歳以上まで働ける継続雇用の制度を入れる、などを行った場合。60歳以上の雇用保険の加入者の人数と、引き上げる年齢で金額が変わります', merits:['ベテランに長く働いてもらえ、人手不足に備えられる','「長く働ける会社」として、40代・50代の採用にも強くなる'], need:['koyo','nofu','keiyaku','chobo','kisoku'], cond:'定年の引き上げなどを就業規則に定めて実施したあと、実施した月の翌月から4か月以内に申請します。高年齢者の雇用管理に関する取り組みをしていることなども条件です。', link:'https://www.mhlw.go.jp/stf/newpage_52738.html'}
 ];
 const FROM_LETTER = new URLSearchParams(location.search).get('from') === 'letter';
+// 2026-12-20 トップのカードから来た人には、結果だけ見せる（相談の案内は出さない）
+const FROM_CARD = new URLSearchParams(location.search).get('from') === 'card';
+if(FROM_CARD){ document.querySelectorAll('.chk-tags span').forEach(function(x){ if(x.textContent.indexOf('相談')>=0) x.remove(); }); var cn=document.querySelector('.chk-note:last-of-type'); document.querySelectorAll('.chk-note').forEach(function(n){ if(n.textContent.indexOf('相談や資料請求のボタン')>=0) n.textContent='※ 回答は、どこにも送信・保存しません。'; }); }
 const A = {}; const P = new Set();
 const plans = document.getElementById('plans');
 plans.innerHTML = PLANS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="false">${x.label}</button>`).join('');
@@ -205,7 +208,7 @@ function show(){
   lastPicked = picked;
   const list = picked.length ? picked : SUBS.filter(x=>['seishain','muki','chinage','jikan'].includes(x.id));
   let h = '<div class="rhead">';
-  if(picked.length){ h += `<h2>使えるかもしれない<br>助成金が <b>${picked.length}つ</b> あります</h2><p>あてはまることに合わせて、代表的な助成金と金額の目安をまとめました。どれも、会社の環境が良くなる取り組みにお金が出る制度です。<br>実際に使えるかどうかは、ご相談のときに確認します。</p>`; }
+  if(picked.length){ h += `<h2>使えるかもしれない<br>助成金が <b>${picked.length}つ</b> あります</h2><p>あてはまることに合わせて、代表的な助成金と金額の目安をまとめました。どれも、会社の環境が良くなる取り組みにお金が出る制度です。<br>${FROM_CARD?'実際に使えるかどうかは、会社の条件によって変わります。':'実際に使えるかどうかは、ご相談のときに確認します。'}</p>`; }
   else { h += `<h2>こんな助成金があります</h2><p>多くの会社で使われている代表的な助成金です。取り組みを決める前に知っておくと、使える場面を逃しません。</p>`; }
   h += '</div>';
   h += '<p class="chk-note" style="margin:10px 0 16px">※ 金額は、2026年度の制度にもとづく中小企業の目安です。実際の金額は要件や人数などで変わり、支給を約束するものではありません。国の予算やタイミングにより、受付が終わっている場合もあります。</p>';
@@ -214,7 +217,8 @@ function show(){
   });
   const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
   document.getElementById('labor').style.display='block';
-  if(FROM_LETTER){
+  if(FROM_CARD){ /* 結果だけ */ }
+  else if(FROM_LETTER){
     document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、具体的にご案内します。</p><a class="btn" id="mailGo" href="#" style="display:block;text-align:center;font-size:20px;padding:20px 16px">この結果をメールで送る</a><small>押すと、この結果が入ったメールが開きます。会社名だけ入れて、そのまま送っていただければ大丈夫です。</small><p style="margin:16px 0 0;font-size:13px;line-height:1.8;color:#DCE2EE">メールが開かない場合は、<button type="button" id="copyGo" style="background:none;border:1px solid #C9B78A;color:#C9B78A;padding:2px 10px;font-size:13px;cursor:pointer">結果をコピー</button> して、ex.houmu@gmail.com あてに貼り付けて送ってください。<br>フォームから送る場合は <a id="formGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A">こちら</a></p><a id="docGo" href="#" style="display:none"></a></div>`;
     document.getElementById('copyGo').addEventListener('click', ()=>{ const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y'); const t=summary(lastPicked, ok, ng, un); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('copyGo').textContent='コピーしました';}).catch(()=>{window.prompt('この文をコピーしてください', t);}); });
   } else {
@@ -228,13 +232,14 @@ function showLabor(){
   let h = '<p style="margin:18px 0 6px;font-weight:500;font-size:16px">チェック結果</p>';
   h += `<p style="margin:0 0 6px;font-size:15px;line-height:1.85">そろっている項目：${ok.length} / ${BASE.length}</p>`;
   if(ng.length) h += `<p style="margin:12px 0 0;font-weight:500">整えたい項目</p><ul>${ng.map(x=>`<li><b>${x.ng}</b><span>${x.why}</span></li>`).join('')}</ul>`;
-  if(un.length) h += `<p style="margin:12px 0 0;font-weight:500">確認が必要な項目</p><p style="margin:2px 0 0;font-size:14px;color:#355269;line-height:1.8">書類を見ればすぐに分かることが多い項目です。社労士が一緒に確認します。</p><ul>${un.map(x=>`<li><b>${x.ng}</b><span>${x.why}</span></li>`).join('')}</ul>`;
+  if(un.length) h += `<p style="margin:12px 0 0;font-weight:500">確認が必要な項目</p><p style="margin:2px 0 0;font-size:14px;color:#355269;line-height:1.8">書類を見ればすぐに分かることが多い項目です。${FROM_CARD?'':'社労士が一緒に確認します。'}</p><ul>${un.map(x=>`<li><b>${x.ng}</b><span>${x.why}</span></li>`).join('')}</ul>`;
   if(!ng.length && !un.length) h += '<p style="margin:8px 0 0;font-size:15px;line-height:1.85">多くの助成金の前提となる労務管理は、整っている可能性が高いです。</p>';
   else h += '<p style="margin:0;font-size:15px;line-height:1.85">労務管理を整えると、助成金を受けられる可能性が広がるだけでなく、労働基準監督署の調査や従業員とのトラブルにも強くなります。</p>';
   document.getElementById('laborResult').innerHTML = h;
   updateLinks();
 }
 function updateLinks(){
+  if(!document.getElementById('mailGo')) return;
   const picked = lastPicked;
   const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y');
   const txt = summary(picked, ok, ng, un);
