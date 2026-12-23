@@ -523,3 +523,6 @@ img{max-width:100%}
   .rg.s5::after,.rg.s5::before{opacity:1}
 }
 @media (prefers-reduced-motion: reduce){.rg-arc{stroke-dashoffset:0}.rg-hd{opacity:1}}
+
+/* 改行の決まり（2026-12-23） */
+.nb{display:inline-block}

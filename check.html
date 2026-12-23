@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261220c">
+<link rel="stylesheet" href="css/site.css?v=20261223a">
 <style>
 .chk-hero{padding:64px 0 36px;background:#0D1B42;color:#F7F4EA}
 .chk-hero .eyebrow{color:#C9B78A}
@@ -122,7 +122,7 @@
       </div>
       <div id="cta"></div>
       <p style="margin:28px 0 0"><a data-back href="index.html" style="color:#0D1B42;font-size:15px;text-underline-offset:5px">← 元のページに戻る</a></p>
-      <p class="chk-note">※ 回答は、相談や資料請求のボタンを押したときに、その申し込みの内容として送られます。それ以外は、どこにも送信・保存しません。</p>
+      <p class="chk-note">※ 回答は、相談のボタンを押したときに、その申し込みの内容として送られます。それ以外は、どこにも送信・保存しません。</p>
     </div>
   </section>
   </main>
@@ -184,7 +184,7 @@ const SUBS = [
 const FROM_LETTER = new URLSearchParams(location.search).get('from') === 'letter';
 // 2026-12-20 トップのカードから来た人には、結果だけ見せる（相談の案内は出さない）
 const FROM_CARD = new URLSearchParams(location.search).get('from') === 'card';
-if(FROM_CARD){ document.querySelectorAll('.chk-tags span').forEach(function(x){ if(x.textContent.indexOf('相談')>=0) x.remove(); }); var cn=document.querySelector('.chk-note:last-of-type'); document.querySelectorAll('.chk-note').forEach(function(n){ if(n.textContent.indexOf('相談や資料請求のボタン')>=0) n.textContent='※ 回答は、どこにも送信・保存しません。'; }); }
+if(FROM_CARD){ document.querySelectorAll('.chk-tags span').forEach(function(x){ if(x.textContent.indexOf('相談')>=0) x.remove(); }); var cn=document.querySelector('.chk-note:last-of-type'); document.querySelectorAll('.chk-note').forEach(function(n){ if(n.textContent.indexOf('相談のボタン')>=0) n.textContent='※ 回答は、どこにも送信・保存しません。'; }); }
 const A = {}; const P = new Set();
 const plans = document.getElementById('plans');
 plans.innerHTML = PLANS.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="false">${x.label}</button>`).join('');
@@ -223,7 +223,7 @@ function show(){
     document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、具体的にご案内します。</p><a class="btn" id="mailGo" href="#" style="display:block;text-align:center;font-size:20px;padding:20px 16px">この結果をメールで送る</a><small>押すと、この結果が入ったメールが開きます。会社名だけ入れて、そのまま送っていただければ大丈夫です。</small><p style="margin:16px 0 0;font-size:13px;line-height:1.8;color:#DCE2EE">メールが開かない場合は、<button type="button" id="copyGo" style="background:none;border:1px solid #C9B78A;color:#C9B78A;padding:2px 10px;font-size:13px;cursor:pointer">結果をコピー</button> して、ex.houmu@gmail.com あてに貼り付けて送ってください。<br>フォームから送る場合は <a id="formGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A">こちら</a></p><a id="docGo" href="#" style="display:none"></a></div>`;
     document.getElementById('copyGo').addEventListener('click', ()=>{ const ng=BASE.filter(x=>A[x.id]==='n'), un=BASE.filter(x=>A[x.id]==='u'), ok=BASE.filter(x=>A[x.id]==='y'); const t=summary(lastPicked, ok, ng, un); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('copyGo').textContent='コピーしました';}).catch(()=>{window.prompt('この文をコピーしてください', t);}); });
   } else {
-  document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、札幌市厚別区の社会保険労務士が具体的にご案内します。助成金の申請は着手金なし・成功報酬です。</p><div class="row"><a class="btn" id="formGo" href="#" target="_blank" rel="noopener">この結果で相談する（フォーム）</a><a class="btn sub" id="mailGo" href="#">メールで相談する</a></div><small>どちらも、この結果が入力された状態で開きます。お名前とご連絡先だけ入れて送ってください。</small><p style="margin:18px 0 0;font-size:15px;line-height:1.8">まずは資料を見てみたい方は　<a id="docGo" href="#" target="_blank" rel="noopener" style="color:#C9B78A;font-weight:600">資料請求（PDF）→</a><br><span style="font-size:13px;color:#B8C2D6">事務所案内（料金のご案内つき）を、この結果と一緒にメールでお送りします。</span></p></div>`;
+  document.getElementById('cta').innerHTML = `<div class="cta"><p><b style="color:#C9B78A;font-size:18px">この結果をもとにした初回相談は無料です。</b><br>どの助成金が実際に使えるか、いつ何を準備すればよいかを、札幌市厚別区の社会保険労務士が具体的にご案内します。申請の書類づくりと提出は、別にご依頼いただけます（着手金なし・成功報酬）。</p><div class="row"><a class="btn" id="formGo" href="#" target="_blank" rel="noopener">この結果で相談する（フォーム）</a><a class="btn sub" id="mailGo" href="#">メールで相談する</a></div><small>どちらも、この結果が入力された状態で開きます。お名前とご連絡先だけ入れて送ってください。</small></div>`;
   }
   updateLinks();
   r.scrollIntoView({behavior:'smooth', block:'start'});
@@ -246,7 +246,6 @@ function updateLinks(){
   const txt = summary(picked, ok, ng, un);
   document.getElementById('mailGo').href = 'mailto:ex.houmu@gmail.com?subject=' + encodeURIComponent(FROM_LETTER?'【30秒チェック】結果を送ります（お手紙の件）':'【30秒チェック】結果をもとに相談したい') + '&body=' + encodeURIComponent(txt);
   document.getElementById('formGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLScL5SvfhChUnfJKygrNnXuP_KBU9Hcldvt1UHSblvse-y-Cog/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.578792485=' + encodeURIComponent(summary(picked, ok, ng, un, true));
-  document.getElementById('docGo').href = 'https://docs.google.com/forms/d/e/1FAIpQLSfvN-a86iv_raDTc4XyR5IH_K8_LavKqXG-lcxIQ2-PPBE6tA/viewform?usp=pp_url&entry.211899175=' + encodeURIComponent('30秒チェック') + '&entry.2145931262=' + encodeURIComponent(summary(picked, ok, ng, un, 'doc'));
 }
 function summary(picked, ok, ng, un, form){
   if(form==='doc') return docSummary();
